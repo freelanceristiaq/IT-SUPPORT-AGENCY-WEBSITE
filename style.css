@@ -3,7 +3,6 @@ Theme Name: ISTIAQ-360 Pro
 Version: 3.0
 Requires PHP: 7.4
 */
-
 :root{--n:#10152B;--i:#171F3A;--v:#7357FF;--c:#06C6E8;--ice:#F5F7FF;--t:#18213A;--m:#68738C;--l:#E4E8F2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px)}
 body{margin:0;background:var(--ice);color:var(--t);font:16px/1.65 Inter,system-ui,sans-serif}
