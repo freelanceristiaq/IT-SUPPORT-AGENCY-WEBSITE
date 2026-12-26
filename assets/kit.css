@@ -1,0 +1,13 @@
+.ik-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ik-card{padding:28px;border:1px solid #ffffff1f;border-radius:20px;background:#111839;transition:.3s}
+.ik-icon{display:inline-block;font-size:32px;color:#06c6e8}.ik-icon svg{width:1em;fill:currentColor}
+.ik-btn{display:inline-block;padding:12px 24px;border-radius:40px;background:#7357ff;color:#fff;transition:.3s}
+.ik-head{display:flex;flex-wrap:wrap;align-items:center;gap:20px;padding:14px 24px;background:#080d24;color:#eef1ff}
+.ik-head.is-stuck{box-shadow:0 10px 30px #0008}.ik-logo{margin-right:auto;font-weight:700;font-size:22px;color:inherit}.ik-logo img{display:block;height:44px;width:auto}
+.ik-nav ul{display:flex;flex-wrap:wrap;gap:22px;list-style:none;margin:0;padding:0}.ik-nav ul ul{display:block;font-size:.9em}.ik-nav a{color:#eef1ff}
+.ik-toggle{display:none;background:none;border:1px solid #ffffff33;border-radius:10px;color:inherit;padding:6px 12px;font-size:20px}
+.elementor-element:has(>.elementor-widget-container .ik-sticky),.elementor-element:has(>.ik-sticky){z-index:50}
+.i360-sticky-wrap{position:sticky;top:0;z-index:50}.admin-bar .i360-sticky-wrap{top:32px}
+.ik-foot{padding:56px 24px 24px;background:#05081a;color:#a9b4d6}.ik-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px}.ik-foot a{color:#c3cbe6}.ik-copy{border-top:1px solid #ffffff1f;padding-top:18px;margin-top:32px}
+@media(max-width:900px){.ik-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ik-toggle{display:block;order:3}.ik-nav{display:none;order:4;width:100%}.ik-nav.open{display:block}.ik-nav ul{display:block}.ik-nav li{padding:10px 0}}
+@media(max-width:600px){.ik-grid{grid-template-columns:1fr}}
