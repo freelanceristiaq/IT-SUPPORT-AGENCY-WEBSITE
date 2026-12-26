@@ -12,6 +12,8 @@ class I360_Section extends I360_Base {
     $i=$this->info();
     if (static::KEY === 'footer') {
       $this->register_footer_controls($i);
+    } elseif (static::KEY === 'header') {
+      $this->register_header_controls($i);
     } else {
       $this->section('c','Content');
       foreach($i['texts'] as $k=>$v) $this->add_control($k,['label'=>wp_html_excerpt($v,28,'…'),'type'=>C::TEXTAREA,'rows'=>2,'default'=>$v]);
@@ -41,6 +43,28 @@ class I360_Section extends I360_Base {
     $this->css_control();
   }
 
+  private function register_header_controls($i) {
+    $t=$i['texts']; $u=$i['urls'];
+    $menus=[''=>'Use primary theme menu'];
+    foreach(wp_get_nav_menus() as $menu) $menus[$menu->term_id]=$menu->name;
+    $this->section('header_brand','01 · Brand and announcement');
+    $this->add_control('img0',['label'=>'Header logo','type'=>C::MEDIA,'default'=>['url'=>str_replace('{{a}}',get_theme_file_uri('assets'),$i['images']['img0'])]]);
+    $this->add_control('url0',['label'=>'Logo destination','type'=>C::URL,'default'=>['url'=>$u['url0']]]);
+    $this->add_control('t0',['label'=>'Announcement heading','type'=>C::TEXT,'default'=>$t['t0']]);
+    $this->add_control('t1',['label'=>'Announcement supporting text','type'=>C::TEXTAREA,'rows'=>2,'default'=>$t['t1']]);
+    $this->end_controls_section();
+
+    $this->section('header_navigation','02 · Navigation and contact');
+    $this->add_control('menu',['label'=>'WordPress navigation menu','type'=>C::SELECT,'options'=>$menus,'default'=>'','description'=>'Manage menu items under Appearance → Menus. The selected menu is displayed in the existing header navigation.']);
+    $this->add_control('t2',['label'=>'Primary CTA button text','type'=>C::TEXT,'default'=>$t['t2']]);
+    $this->add_control('url1',['label'=>'Primary CTA button URL','type'=>C::URL,'default'=>['url'=>$u['url1']]]);
+    $this->add_control('t3',['label'=>'WhatsApp link text','type'=>C::TEXT,'default'=>$t['t3']]);
+    $this->add_control('url2',['label'=>'WhatsApp destination URL','type'=>C::URL,'default'=>['url'=>$u['url2']]]);
+    $this->add_control('t4',['label'=>'Mobile / secondary CTA text','type'=>C::TEXT,'default'=>$t['t4']]);
+    $this->add_control('url3',['label'=>'Mobile / secondary CTA URL','type'=>C::URL,'default'=>['url'=>$u['url3']]]);
+    $this->end_controls_section();
+  }
+
   private function register_footer_controls($i) {
     $t = $i['texts'];
     $u = $i['urls'];
@@ -55,12 +79,14 @@ class I360_Section extends I360_Base {
     $this->add_control('img0',['label'=>'Logo','type'=>C::MEDIA,'default'=>['url'=>str_replace('{{a}}',get_theme_file_uri('assets'),$i['images']['img0'])]]);
     $this->add_control('t3',['label'=>'Brand description','type'=>C::TEXTAREA,'rows'=>3,'default'=>$t['t3']]);
     $social = new \Elementor\Repeater();
-    $social->add_control('label',['label'=>'Social network / label','type'=>C::TEXT,'default'=>'Facebook']);
-    $social->add_control('url',['label'=>'Profile URL','type'=>C::URL]);
+    $social->add_control('network',['label'=>'Social platform','type'=>C::SELECT,'default'=>'facebook','options'=>[
+      'facebook'=>'Facebook','instagram'=>'Instagram','linkedin'=>'LinkedIn','x'=>'X','youtube'=>'YouTube','whatsapp'=>'WhatsApp','tiktok'=>'TikTok','github'=>'GitHub','behance'=>'Behance','dribbble'=>'Dribbble','website'=>'Website / Other'
+    ]]);
+    $social->add_control('url',['label'=>'Profile URL','type'=>C::URL,'placeholder'=>'https://']);
     $this->add_control('social_items',['label'=>'Social links','type'=>C::REPEATER,'fields'=>$social->get_controls(),'title_field'=>'{{{ label }}}','default'=>[
-      ['label'=>$t['t4'],'url'=>['url'=>$u['url1']]],
-      ['label'=>'X','url'=>['url'=>$u['url2']]],
-    ],'description'=>'Add, remove or reorder social profile links.']);
+      ['network'=>'facebook','url'=>['url'=>$u['url1']]],
+      ['network'=>'x','url'=>['url'=>$u['url2']]],
+    ],'description'=>'Choose a platform icon, add its profile URL, then add, remove or reorder links.']);
     $this->end_controls_section();
 
     $this->section('footer_services','03 · Services column');
