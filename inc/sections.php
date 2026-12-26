@@ -83,7 +83,7 @@ class I360_Section extends I360_Base {
       'facebook'=>'Facebook','instagram'=>'Instagram','linkedin'=>'LinkedIn','x'=>'X','youtube'=>'YouTube','whatsapp'=>'WhatsApp','tiktok'=>'TikTok','github'=>'GitHub','behance'=>'Behance','dribbble'=>'Dribbble','website'=>'Website / Other'
     ]]);
     $social->add_control('url',['label'=>'Profile URL','type'=>C::URL,'placeholder'=>'https://']);
-    $this->add_control('social_items',['label'=>'Social links','type'=>C::REPEATER,'fields'=>$social->get_controls(),'title_field'=>'{{{ label }}}','default'=>[
+    $this->add_control('social_items',['label'=>'Social links','type'=>C::REPEATER,'fields'=>$social->get_controls(),'title_field'=>'{{{ network }}}','default'=>[
       ['network'=>'facebook','url'=>['url'=>$u['url1']]],
       ['network'=>'x','url'=>['url'=>$u['url2']]],
     ],'description'=>'Choose a platform icon, add its profile URL, then add, remove or reorder links.']);
