@@ -1,0 +1,97 @@
+
+name: Deploy ISTIAQ-360 WordPress Theme
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run only (no live files changed)"
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: istiaq360-production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to cPanel
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install SSH key and known hosts
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.CPANEL_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.CPANEL_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Test cPanel SSH connection
+        env:
+          CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
+          CPANEL_PORT: ${{ secrets.CPANEL_PORT }}
+          CPANEL_USER: ${{ secrets.CPANEL_USER }}
+        run: |
+          eval "$(ssh-agent -s)"
+          ssh-add ~/.ssh/deploy_key
+
+          ssh \
+            -p "$CPANEL_PORT" \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            "$CPANEL_USER@$CPANEL_HOST" \
+            "test -d '${{ secrets.CPANEL_THEME_PATH }}' && test -w '${{ secrets.CPANEL_THEME_PATH }}'"
+
+      - name: Install rsync
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y rsync
+
+      - name: Deploy theme files
+        env:
+          CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
+          CPANEL_PORT: ${{ secrets.CPANEL_PORT }}
+          CPANEL_USER: ${{ secrets.CPANEL_USER }}
+          CPANEL_THEME_PATH: ${{ secrets.CPANEL_THEME_PATH }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          eval "$(ssh-agent -s)"
+          ssh-add ~/.ssh/deploy_key
+
+          RSYNC_FLAGS="-avz --omit-dir-times"
+
+          if [ "$DRY_RUN" = "true" ]; then
+            echo "DRY RUN: No live files will be changed."
+            RSYNC_FLAGS="$RSYNC_FLAGS --dry-run"
+          else
+            echo "LIVE DEPLOYMENT STARTED"
+          fi
+
+          rsync $RSYNC_FLAGS \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='*.zip' \
+            --exclude='*.sql' \
+            --exclude='*.log' \
+            -e "ssh -p $CPANEL_PORT -o BatchMode=yes -o StrictHostKeyChecking=yes" \
+            ./ \
+            "$CPANEL_USER@$CPANEL_HOST:$CPANEL_THEME_PATH/"
+
+      - name: Deployment summary
+        run: |
+          echo "Deployment workflow completed."
+          echo "Dry run: ${{ inputs.dry_run }}"
