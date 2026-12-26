@@ -10,7 +10,7 @@ function i360_item_fields($type){
 function i360_add_field($target,$k,$label,$t,$default=''){
   $a=['label'=>$label,'type'=>C::TEXT,'default'=>$default,'label_block'=>true];
   if($t==='textarea') $a['type']=C::TEXTAREA;
-  if($t==='media'){$a['type']=C::MEDIA;$a['default']=is_array($default)?$default:[];}
+  if($t==='media'){$a['type']=C::MEDIA; if(is_array($default)&&$default) $a['default']=$default; else unset($a['default']);}
   if($t==='url'){$a['type']=C::URL;$a['default']=['url'=>(string)$default];}
   if($t==='check'){$a['type']=C::SWITCHER;$a['return_value']='1';}
   if($t==='stars'){$a['type']=C::SELECT;$a['options']=[''=>'No rating','5'=>'5','4'=>'4','3'=>'3','2'=>'2','1'=>'1'];}
