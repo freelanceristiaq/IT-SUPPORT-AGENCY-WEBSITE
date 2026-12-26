@@ -112,7 +112,7 @@ class I360_Header extends I360_Base {
     $this->add_control('url', ['label'=>'Button link','type'=>C::URL,'condition'=>['show_button'=>'yes']]);
     $this->add_control('sticky', ['label'=>'Sticky header','type'=>C::SWITCHER,'default'=>'yes']);
     $this->add_control('mobile_label', ['label'=>'Mobile menu button label','type'=>C::TEXT,'default'=>'Open menu']);
-    $this->add_responsive_control('logo_h', ['label'=>'Logo height','type'=>C::SLIDER,'range'=>['px'=>['min'=>20,'max'=>120]],'default'=>44,'selectors'=>['{{WRAPPER}} .ik-logo img'=>'height:{{SIZE}}{{UNIT}}']]);
+    $this->add_responsive_control('logo_h', ['label'=>'Logo height','type'=>C::SLIDER,'range'=>['px'=>['min'=>20,'max'=>120]],'default'=>['unit'=>'px','size'=>44],'selectors'=>['{{WRAPPER}} .ik-logo img'=>'height:{{SIZE}}{{UNIT}}']]);
     $this->end_controls_section();
     $this->text_style('m', 'Menu links', '.ik-nav a');
     $this->text_style('bt', 'Button text', '.ik-btn');
