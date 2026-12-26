@@ -28,33 +28,55 @@ jobs:
 
       - name: Install SSH key and known hosts
         env:
-          SSH_PRIVATE_KEY: ${{ secrets.CPANEL_SSH_KEY }}
+          SSH_PRIVATE_KEY_B64: ${{ secrets.CPANEL_SSH_KEY_B64 }}
           KNOWN_HOSTS: ${{ secrets.CPANEL_KNOWN_HOSTS }}
         run: |
+          set -e
+
           mkdir -p ~/.ssh
           chmod 700 ~/.ssh
 
-          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          if [ -z "$SSH_PRIVATE_KEY_B64" ]; then
+            echo "Missing CPANEL_SSH_KEY_B64 secret"
+            exit 1
+          fi
+
+          if [ -z "$KNOWN_HOSTS" ]; then
+            echo "Missing CPANEL_KNOWN_HOSTS secret"
+            exit 1
+          fi
+
+          printf '%s' "$SSH_PRIVATE_KEY_B64" \
+            | base64 --decode > ~/.ssh/deploy_key
+
           chmod 600 ~/.ssh/deploy_key
 
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
           chmod 600 ~/.ssh/known_hosts
+
+          ssh-keygen -y -f ~/.ssh/deploy_key > /dev/null
+
+          echo "SSH key format validated."
 
       - name: Test cPanel SSH connection
         env:
           CPANEL_HOST: ${{ secrets.CPANEL_HOST }}
           CPANEL_PORT: ${{ secrets.CPANEL_PORT }}
           CPANEL_USER: ${{ secrets.CPANEL_USER }}
+          CPANEL_THEME_PATH: ${{ secrets.CPANEL_THEME_PATH }}
         run: |
-          eval "$(ssh-agent -s)"
-          ssh-add ~/.ssh/deploy_key
+          set -e
 
           ssh \
+            -i ~/.ssh/deploy_key \
             -p "$CPANEL_PORT" \
+            -o IdentitiesOnly=yes \
             -o BatchMode=yes \
             -o StrictHostKeyChecking=yes \
             "$CPANEL_USER@$CPANEL_HOST" \
-            "test -d '${{ secrets.CPANEL_THEME_PATH }}' && test -w '${{ secrets.CPANEL_THEME_PATH }}'"
+            "test -d '$CPANEL_THEME_PATH' && test -w '$CPANEL_THEME_PATH'"
+
+          echo "cPanel SSH connection successful."
 
       - name: Install rsync
         run: |
@@ -69,8 +91,9 @@ jobs:
           CPANEL_THEME_PATH: ${{ secrets.CPANEL_THEME_PATH }}
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
-          eval "$(ssh-agent -s)"
-          ssh-add ~/.ssh/deploy_key
+          set -e
+
+          SSH_COMMAND="ssh -i ~/.ssh/deploy_key -p $CPANEL_PORT -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes"
 
           RSYNC_FLAGS="-avz --omit-dir-times"
 
@@ -78,7 +101,7 @@ jobs:
             echo "DRY RUN: No live files will be changed."
             RSYNC_FLAGS="$RSYNC_FLAGS --dry-run"
           else
-            echo "LIVE DEPLOYMENT STARTED"
+            echo "LIVE DEPLOYMENT STARTED."
           fi
 
           rsync $RSYNC_FLAGS \
@@ -86,12 +109,18 @@ jobs:
             --exclude='.github/' \
             --exclude='*.zip' \
             --exclude='*.sql' \
+            --exclude='*.sql.gz' \
             --exclude='*.log' \
-            -e "ssh -p $CPANEL_PORT -o BatchMode=yes -o StrictHostKeyChecking=yes" \
+            --exclude='*.bak' \
+            --exclude='*.old' \
+            -e "$SSH_COMMAND" \
             ./ \
             "$CPANEL_USER@$CPANEL_HOST:$CPANEL_THEME_PATH/"
 
+          echo "Theme deployment step completed."
+
       - name: Deployment summary
+        if: always()
         run: |
-          echo "Deployment workflow completed."
+          echo "ISTIAQ-360 deployment workflow finished."
           echo "Dry run: ${{ inputs.dry_run }}"
