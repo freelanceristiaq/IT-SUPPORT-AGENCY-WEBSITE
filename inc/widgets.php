@@ -102,12 +102,17 @@ class I360_Header extends I360_Base {
     $menus = [''=>'Theme menu location'];
     foreach (wp_get_nav_menus() as $m) $menus[$m->term_id] = $m->name;
     $this->section('c', 'Content');
-    $this->add_control('logo', ['label'=>'Logo','type'=>C::MEDIA]);
-    $this->add_control('menu', ['label'=>'Menu','type'=>C::SELECT,'options'=>$menus,'default'=>'']);
-    $this->add_control('button', ['label'=>'Button text','type'=>C::TEXT,'default'=>'Book a Consultation']);
-    $this->add_control('url', ['label'=>'Button link','type'=>C::URL]);
-    $this->add_control('sticky', ['label'=>'Sticky','type'=>C::SWITCHER,'default'=>'yes']);
-    $this->add_responsive_control('logo_h', ['label'=>'Logo height','type'=>C::SLIDER,'range'=>['px'=>['min'=>20,'max'=>120]],'selectors'=>['{{WRAPPER}} .ik-logo img'=>'height:{{SIZE}}{{UNIT}}']]);
+    $this->add_control('logo', ['label'=>'Logo','type'=>C::MEDIA,'description'=>'Upload the approved ISTIAQ-360 logo.']);
+    $this->add_control('logo_alt', ['label'=>'Logo alternative text','type'=>C::TEXT,'default'=>'ISTIAQ-360']);
+    $this->add_control('logo_url', ['label'=>'Logo destination','type'=>C::URL,'placeholder'=>'Leave empty to link to the homepage']);
+    $this->add_control('menu', ['label'=>'WordPress navigation menu','type'=>C::SELECT,'options'=>$menus,'default'=>'','description'=>'Manage menu items under Appearance → Menus.']);
+    $this->add_control('nav_label', ['label'=>'Navigation accessibility label','type'=>C::TEXT,'default'=>'Main navigation']);
+    $this->add_control('show_button', ['label'=>'Show consultation button','type'=>C::SWITCHER,'default'=>'yes']);
+    $this->add_control('button', ['label'=>'Button text','type'=>C::TEXT,'default'=>'Book a Consultation','condition'=>['show_button'=>'yes']]);
+    $this->add_control('url', ['label'=>'Button link','type'=>C::URL,'condition'=>['show_button'=>'yes']]);
+    $this->add_control('sticky', ['label'=>'Sticky header','type'=>C::SWITCHER,'default'=>'yes']);
+    $this->add_control('mobile_label', ['label'=>'Mobile menu button label','type'=>C::TEXT,'default'=>'Open menu']);
+    $this->add_responsive_control('logo_h', ['label'=>'Logo height','type'=>C::SLIDER,'range'=>['px'=>['min'=>20,'max'=>120]],'default'=>44,'selectors'=>['{{WRAPPER}} .ik-logo img'=>'height:{{SIZE}}{{UNIT}}']]);
     $this->end_controls_section();
     $this->text_style('m', 'Menu links', '.ik-nav a');
     $this->text_style('bt', 'Button text', '.ik-btn');
@@ -117,13 +122,15 @@ class I360_Header extends I360_Base {
   }
   protected function render() {
     $s = $this->get_settings_for_display(); $this->css_output($s);
-    echo '<div class="ik-head'.($s['sticky'] === 'yes' ? ' ik-sticky' : '').'"><a class="ik-logo" href="'.esc_url(home_url('/')).'">';
-    echo !empty($s['logo']['url']) ? '<img src="'.esc_url($s['logo']['url']).'" alt="'.esc_attr(get_bloginfo('name')).'">' : esc_html(get_bloginfo('name'));
-    echo '</a><button type="button" class="ik-toggle" aria-expanded="false" aria-label="Menu">&#9776;</button>';
-    $a = ['container'=>'nav','container_class'=>'ik-nav','fallback_cb'=>false];
-    if ($s['menu']) $a['menu'] = (int) $s['menu']; else $a['theme_location'] = 'i360_primary';
+    $logo_url = !empty($s['logo_url']['url']) ? $s['logo_url']['url'] : home_url('/');
+    $logo_alt = !empty($s['logo_alt']) ? $s['logo_alt'] : get_bloginfo('name');
+    echo '<div class="ik-head'.(($s['sticky'] ?? 'yes') === 'yes' ? ' ik-sticky' : '').'"><a class="ik-logo" href="'.esc_url($logo_url).'">';
+    echo !empty($s['logo']['url']) ? '<img src="'.esc_url($s['logo']['url']).'" alt="'.esc_attr($logo_alt).'">' : esc_html(get_bloginfo('name'));
+    echo '</a><button type="button" class="ik-toggle" aria-expanded="false" aria-label="'.esc_attr($s['mobile_label'] ?: 'Open menu').'" aria-controls="'.esc_attr($this->get_id()).'-nav">&#9776;</button>';
+    $a = ['container'=>'nav','container_class'=>'ik-nav','container_id'=>$this->get_id().'-nav','container_aria_label'=>$s['nav_label'] ?: 'Main navigation','fallback_cb'=>false];
+    if (!empty($s['menu'])) $a['menu'] = (int) $s['menu']; else $a['theme_location'] = 'i360_primary';
     wp_nav_menu($a);
-    if ($s['button']) echo '<a '.$this->link('u', $s['url'], 'ik-btn').'>'.esc_html($s['button']).'</a>';
+    if (($s['show_button'] ?? 'yes') === 'yes' && !empty($s['button'])) echo '<a '.$this->link('u', $s['url'] ?? [], 'ik-btn').'>'.esc_html($s['button']).'</a>';
     echo '</div>';
   }
 }
