@@ -51,8 +51,60 @@ function i360_cards($type,$rows,$home=false){
   return $o;
 }
 function i360_cpt($type,$count=-1,$home=false){return i360_cards($type,array_map('i360_row',i360_posts($type,$count)),$home);}
-function i360_section($key,$s=[]){
-  $w=i360_data()['widgets'][$key]; $r=['{{cpt}}'=>isset($w['cpt'])?i360_cpt($w['cpt'],(int)($s['count']??-1)?:-1,$key==='folio'):'','{{menu}}'=>i360_menu()];
+function i360_footer_items($s,$raw,$key,$legacy_start,$legacy_end,$url_start,$defaults){
+  if(array_key_exists($key,$raw) && is_array($raw[$key])) return $raw[$key];
+  if(!empty($raw)) {
+    $items=[]; $offset=0;
+    for($n=$legacy_start;$n<=$legacy_end;$n++) {
+      $label=$s['t'.$n]??''; if($label==='') continue;
+      $url_index=$url_start+$offset;
+      $items[]=['label'=>$label,'url'=>['url'=>is_array($s['url'.$url_index]??null)?($s['url'.$url_index]['url']??''):'']];
+      $offset++;
+    }
+    if($items) return $items;
+  }
+  return $defaults;
+}
+function i360_footer_link_html($items,$class=''){
+  $html='';
+  foreach((array)$items as $item){
+    $label=trim((string)($item['label']??'')); if($label==='') continue;
+    $raw_url=$item['url']??''; $url=is_array($raw_url)?($raw_url['url']??''):$raw_url;
+    $url=i360_urls((string)$url); $attrs='';
+    if(is_array($raw_url) && !empty($raw_url['is_external'])) $attrs.=' target="_blank" rel="noopener"';
+    if(is_array($raw_url) && !empty($raw_url['nofollow'])) $attrs.=' rel="nofollow noopener"';
+    $html.='<a href="'.esc_url($url?:'#').'"'.$attrs.'>'.esc_html($label).'</a>';
+  }
+  return $html;
+}
+function i360_footer_section($s,$raw,$w){
+  $t=$w['texts']; $u=$w['urls'];
+  $legacy_social=[['label'=>$s['t4']??$t['t4'],'url'=>['url'=>$s['url1']['url']??$u['url1']]],['label'=>'X','url'=>['url'=>$s['url2']['url']??$u['url2']]]];
+  $legacy_services=[]; for($n=6;$n<=13;$n++) $legacy_services[]=['label'=>$s['t'.$n]??$t['t'.$n],'url'=>['url'=>$s['url'.($n-3)]['url']??$u['url'.($n-3)]]];
+  $legacy_company=[]; for($n=15;$n<=19;$n++) $legacy_company[]=['label'=>$s['t'.$n]??$t['t'.$n],'url'=>['url'=>$s['url'.($n-4)]['url']??$u['url'.($n-4)]]];
+  $legacy_contact=[]; for($n=21;$n<=23;$n++) $legacy_contact[]=['label'=>$s['t'.$n]??$t['t'.$n],'url'=>['url'=>$s['url'.($n-5)]['url']??$u['url'.($n-5)]]];
+  $legacy_legal=[]; for($n=27;$n<=29;$n++) $legacy_legal[]=['label'=>$s['t'.$n]??$t['t'.$n],'url'=>['url'=>$s['url'.($n-8)]['url']??$u['url'.($n-8)]]];
+  $social=(array_key_exists('social_items',$raw) && is_array($raw['social_items']))?$raw['social_items']:$legacy_social;
+  $services=i360_footer_items($s,$raw,'service_items',6,13,3,$legacy_services);
+  $company=i360_footer_items($s,$raw,'company_items',15,19,11,$legacy_company);
+  $contact=i360_footer_items($s,$raw,'contact_items',21,23,16,$legacy_contact);
+  $legal=i360_footer_items($s,$raw,'legal_items',27,29,19,$legacy_legal);
+  $logo=!empty($s['img0']['url'])?$s['img0']['url']:str_replace('{{a}}',get_theme_file_uri('assets'),$w['images']['img0']);
+  $cta_url=is_array($s['url0']??null)?($s['url0']['url']??''):$u['url0'];
+  $html='<div class="line"></div><footer class="dark ft"><div class="w"><div class="fcta"><div><h3>'.wp_kses_post($s['t0']??$t['t0']).'</h3><p>'.wp_kses_post($s['t1']??$t['t1']).'</p></div><a class="btn" href="'.esc_url(i360_urls($cta_url)).'">'.esc_html($s['t2']??$t['t2']).'</a></div>';
+  $html.='<div class="fcols"><div><p class="logo"><img alt="ISTIAQ 360" class="lg" data-l="" src="'.esc_url($logo).'"/></p><p>'.wp_kses_post($s['t3']??$t['t3']).'</p><p class="soc">'.i360_footer_link_html($social).'</p></div>';
+  $html.='<div id="fs"><h4>'.esc_html($s['services_heading']??$t['t5']).'</h4>'.i360_footer_link_html($services).'</div>';
+  $html.='<div><h4>'.esc_html($s['company_heading']??$t['t14']).'</h4>'.i360_footer_link_html($company).'</div>';
+  $html.='<div><h4>'.esc_html($s['contact_heading']??$t['t20']).'</h4>'.i360_footer_link_html($contact).'<p>'.wp_kses_post($s['t24']??$t['t24']).'</p></div></div>';
+  $year=trim((string)($s['t25']??'{year}')); if($year==='' || $year==='{year}') $year=wp_date('Y');
+  $copy='© <span id="yr">'.esc_html($year).'</span> '.esc_html($s['t26']??$t['t26']);
+  $html.='<div class="fbot"><span>'.$copy.'</span><span>'.i360_footer_link_html($legal).'</span></div></div></footer>';
+  $html.='<div hidden><button class="btn o stop" data-lat="39" data-lon="-98" type="button">'.esc_html($t['t30']).'</button> <button class="btn o stop" data-lat="56" data-lon="-106" type="button">'.esc_html($t['t31']).'</button> <button class="btn o stop" data-lat="54" data-lon="-2" type="button">'.esc_html($t['t32']).'</button> <button class="btn o stop" data-lat="50" data-lon="10" type="button">'.esc_html($t['t33']).'</button> <button class="btn o stop" data-lat="-25" data-lon="134" type="button">'.esc_html($t['t34']).'</button></div>';
+  return $html;
+}
+function i360_section($key,$s=[],$raw=[]){
+  $w=i360_data()['widgets'][$key];
+  if($key==='footer') return i360_footer_section($s,$raw,$w); $r=['{{cpt}}'=>isset($w['cpt'])?i360_cpt($w['cpt'],(int)($s['count']??-1)?:-1,$key==='folio'):'','{{menu}}'=>i360_menu()];
   foreach($w['texts'] as $k=>$v) $r['{{'.$k.'}}']=wp_kses_post($s[$k]??$v);
   foreach($w['images'] as $k=>$v) $r['{{'.$k.'}}']=esc_url(!empty($s[$k]['url'])?$s[$k]['url']:str_replace('{{a}}',get_theme_file_uri('assets'),$v));
   foreach($w['urls'] as $k=>$v) $r['{{'.$k.'}}']=!empty($s[$k]['url'])?esc_url($s[$k]['url']):$v;
