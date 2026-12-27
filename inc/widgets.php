@@ -7,28 +7,31 @@ use Elementor\Controls_Manager as C;
 abstract class I360_Base extends \Elementor\Widget_Base {
   public function get_categories() { return ['istiaq360']; }
   protected function section($id, $label, $tab = C::TAB_CONTENT) { $this->start_controls_section($id, ['label'=>$label,'tab'=>$tab]); }
+  /* Kept light on purpose: heavy control groups made Elementor's widget request too big for the server */
+  protected function dims($id, $label, $sel, $prop) {
+    $this->add_responsive_control($id, ['label'=>$label,'type'=>C::DIMENSIONS,'size_units'=>['px','%','em'],'selectors'=>["{{WRAPPER}} $sel"=>$prop.':{{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}']]);
+  }
+  protected function color($id, $label, $selector, $prop) {
+    $this->add_control($id, ['label'=>$label,'type'=>C::COLOR,'selectors'=>["{{WRAPPER}} $selector"=>$prop.':{{VALUE}}']]);
+  }
   protected function text_style($id, $label, $sel) {
     $this->section("s_$id", $label, C::TAB_STYLE);
-    $this->add_group_control(\Elementor\Group_Control_Typography::get_type(), ['name'=>"{$id}_type",'selector'=>"{{WRAPPER}} $sel"]);
-    $this->add_control("{$id}_color", ['label'=>'Colour','type'=>C::COLOR,'selectors'=>["{{WRAPPER}} $sel"=>'color:{{VALUE}}']]);
-    $this->add_control("{$id}_hover", ['label'=>'Hover colour','type'=>C::COLOR,'selectors'=>["{{WRAPPER}} $sel:hover"=>'color:{{VALUE}}']]);
-    $this->add_responsive_control("{$id}_margin", ['label'=>'Margin','type'=>C::DIMENSIONS,'size_units'=>['px','em'],'selectors'=>["{{WRAPPER}} $sel"=>'margin:{{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}']]);
+    if (in_array($id, ['h','p','t','m'], true))
+      $this->add_group_control(\Elementor\Group_Control_Typography::get_type(), ['name'=>"{$id}_type",'selector'=>"{{WRAPPER}} $sel"]);
+    $this->color("{$id}_color", 'Colour', $sel, 'color');
+    $this->color("{$id}_hover", 'Hover colour', "$sel:hover", 'color');
     $this->end_controls_section();
   }
   protected function box_style($id, $label, $sel) {
     $this->section("b_$id", $label, C::TAB_STYLE);
-    $this->start_controls_tabs("{$id}_tabs");
-    foreach (['normal'=>'', 'hover'=>':hover'] as $state=>$p) {
-      $this->start_controls_tab("{$id}_$state", ['label'=>ucfirst($state)]);
-      $s = "{{WRAPPER}} $sel$p";
-      $this->add_group_control(\Elementor\Group_Control_Background::get_type(), ['name'=>"{$id}_bg_$state",'types'=>['classic','gradient'],'selector'=>$s]);
-      $this->add_group_control(\Elementor\Group_Control_Border::get_type(), ['name'=>"{$id}_border_$state",'selector'=>$s]);
-      $this->add_group_control(\Elementor\Group_Control_Box_Shadow::get_type(), ['name'=>"{$id}_shadow_$state",'selector'=>$s]);
-      $this->end_controls_tab();
-    }
-    $this->end_controls_tabs();
-    foreach (['radius'=>['Border radius','border-radius'],'pad'=>['Padding','padding']] as $k=>$v)
-      $this->add_responsive_control("{$id}_$k", ['label'=>$v[0],'type'=>C::DIMENSIONS,'size_units'=>['px','%','em'],'selectors'=>["{{WRAPPER}} $sel"=>$v[1].':{{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}']]);
+    $this->color("{$id}_bg", 'Background', $sel, 'background');
+    $this->color("{$id}_bg_over", 'Hover background', "$sel:hover", 'background');
+    $this->color("{$id}_line", 'Border colour', $sel, 'border-color');
+    $this->color("{$id}_shade", 'Shadow colour', $sel, 'box-shadow:0 14px 34px');
+    $this->dims("{$id}_width", 'Border width', $sel, 'border-style:solid;border-width');
+    $this->dims("{$id}_radius", 'Border radius', $sel, 'border-radius');
+    $this->dims("{$id}_pad", 'Padding', $sel, 'padding');
+    $this->dims("{$id}_margin", 'Margin', $sel, 'margin');
     $this->end_controls_section();
   }
   protected function css_control() {
