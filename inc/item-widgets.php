@@ -19,6 +19,11 @@ class I360_List extends I360_Base {
     $this->text_style('p','Details','p, {{WRAPPER}} blockquote, {{WRAPPER}} li');
     $this->box_style('card','Card','.s, {{WRAPPER}} .case, {{WRAPPER}} .quote, {{WRAPPER}} details');
     $this->box_style('btn','Button','.ibtn, {{WRAPPER}} .case a, {{WRAPPER}} .s a');
+    if (static::TYPE === 'reviews') {
+      $this->section('review_title_style','Review title',C::TAB_STYLE);
+      $this->add_control('review_salutation_color',['label'=>'Salutation title color','type'=>C::COLOR,'selectors'=>['{{WRAPPER}} .quote h3'=>'color: {{VALUE}};']]);
+      $this->end_controls_section();
+    }
     $this->css_control();
   }
   protected function render(){
@@ -41,6 +46,11 @@ class I360_Entry extends I360_Base {
     $this->text_style('h','Title','h1, {{WRAPPER}} h3');
     $this->text_style('p','Details','p, {{WRAPPER}} blockquote, {{WRAPPER}} li');
     $this->box_style('card','Card','.case, {{WRAPPER}} .quote, {{WRAPPER}} .s, {{WRAPPER}} details');
+    if (static::TYPE === 'reviews') {
+      $this->section('review_title_style','Review title',C::TAB_STYLE);
+      $this->add_control('review_salutation_color',['label'=>'Salutation title color','type'=>C::COLOR,'selectors'=>['{{WRAPPER}} .quote h3'=>'color: {{VALUE}};']]);
+      $this->end_controls_section();
+    }
     $this->css_control();
   }
   protected function render(){
