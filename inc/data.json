@@ -1,1 +1,975 @@
-{"widgets": {"orbit": {"title": "Intro", "texts": {"t0": "What I solve for your business", "t1": "Software, account and device problems, fixed remotely.", "t2": "fix --ticket", "t3": "Email and data moved with backup and checks.", "t4": "migrate --verify", "t5": "Mail, Teams, SharePoint and licences set up properly.", "t6": "users.add()", "t7": "Google Gmail, Drive, users and security, organised.", "t8": "drive.share()", "t9": "Cloudflare, SSL and email authentication.", "t10": "SPF \u00b7 DKIM \u00b7 DMARC", "t11": "CRM and workflows that follow up for you.", "t12": "lead \u2192 CRM \u2192 reply", "t13": "01", "t14": "/ 06", "t15": "IT Support", "t16": "Migration", "t17": "Microsoft 365", "t18": "Workspace", "t19": "Domain & DNS", "t20": "Automation", "t21": "Skip intro \u2193"}, "images": {}, "urls": {}}, "hero": {"title": "Hero", "texts": {"t0": "Your independent IT & cloud partner", "t1": "IT Support. Cloud Migration.", "t2": "Business Without the Technical Headaches.", "t3": "I help businesses solve IT challenges, migrate business systems and improve daily operations with remote support, wherever you are.", "t4": "Book a Consultation", "t5": "Explore Services", "t6": "Practical technology solutions", "t7": "Direct communication", "t8": "Reliable technical support", "t9": "Source mailbox", "t10": "Mail, calendar, contacts", "t11": "Secure transfer", "t12": "Encrypted in transit", "t13": "Cloud workspace", "t14": "Verification: ready to test"}, "images": {}, "urls": {"url0": "{{u:booking}}", "url1": "{{u:services}}"}}, "platforms_strip": {"title": "Platforms strip", "texts": {"t0": "Google Workspace", "t1": "Microsoft 365", "t2": "Cloudflare", "t3": "Zoho", "t4": "WordPress", "t5": "cPanel", "t6": "Shopify", "t7": "Wix Studio", "t8": "HubSpot", "t9": "GoHighLevel", "t10": "Google Workspace", "t11": "Microsoft 365", "t12": "Cloudflare", "t13": "Zoho", "t14": "WordPress", "t15": "cPanel", "t16": "Shopify", "t17": "Wix Studio", "t18": "HubSpot", "t19": "GoHighLevel"}, "images": {}, "urls": {}}, "pains": {"title": "Does this sound familiar?", "texts": {"t0": "Common problems", "t1": "Does this sound familiar?", "t2": "Small technical problems can quietly cost you time, enquiries and trust.", "t3": "Talk it through", "t4": "01 \u00b7 Email", "t5": "\u201cOur emails aren\u2019t reaching clients.\u201d", "t6": "Messages land in spam or bounce, and enquiries get missed.", "t7": "How I help:", "t8": "I check DNS, SPF, DKIM and DMARC and fix what\u2019s misconfigured.", "t9": "02 \u00b7 Migration", "t10": "\u201cWe need to move, but we can\u2019t afford to lose data.\u201d", "t11": "Old mail and files hold years of business history.", "t12": "How I help:", "t13": "I plan the move, back up first and verify after transfer.", "t14": "03 \u00b7 Productivity", "t15": "\u201cNobody knows who has access to what.\u201d", "t16": "Accounts, files and licences pile up as the team changes.", "t17": "How I help:", "t18": "I tidy users, permissions and licences in Microsoft 365 or Google Workspace.", "t19": "04 \u00b7 Website", "t20": "\u201cOur site is down, slow or showing warnings.\u201d", "t21": "Visitors leave before they ever contact you.", "t22": "How I help:", "t23": "I troubleshoot hosting, SSL and DNS, or move you to a better setup.", "t24": "05 \u00b7 Workflow", "t25": "\u201cLeads slip through the cracks.\u201d", "t26": "Manual follow-up takes time and gets forgotten.", "t27": "How I help:", "t28": "I set up your CRM and automate the repetitive steps."}, "images": {}, "urls": {"url0": "{{u:booking}}"}}, "say": {"title": "Platforms strip", "texts": {"t0": "Email that arrives. Data that moves safely. Accounts your team understands. Systems that keep working after the handover."}, "images": {}, "urls": {}}, "folio": {"title": "Complete Technology Support for Modern B", "texts": {"t0": "Portfolio", "t1": "Complete Technology Support for Modern Businesses.", "t2": "Sample projects showing how each service would be delivered. They are demonstrations, not client work."}, "images": {}, "urls": {}, "cpt": "projects"}, "reviews": {"title": "What clients say.", "texts": {"t0": "Client feedback", "t1": "What clients say."}, "images": {}, "urls": {}, "cpt": "reviews"}, "booking": {"title": "Book a Consultation", "texts": {"t0": "Consultation", "t1": "Book a Consultation", "t2": "$ dig MX domain.com\nstatus: NOERROR\n$ ssl --check\nvalid \u2713\n$ backup run\ncomplete \u2713", "t3": "IT Support", "t4": "fix(ticket)", "t5": "Migration", "t6": "migrate --mail \u2713", "t7": "Microsoft 365", "t8": "users.add()", "t9": "Workspace", "t10": "drive.share()", "t11": "Domain & DNS", "t12": "SPF DKIM DMARC \u2713", "t13": "Automation", "t14": "lead \u2192 CRM", "t15": "Istiaq Naeem", "t16": "Independent IT Support & Business Technology Consultant", "t17": "I help businesses solve IT problems, migrate business systems and keep their online infrastructure reliable. You work with me directly, from first conversation to delivery.", "t18": "Based in Bangladesh \u00b7 Remote worldwide", "t19": "Over six years across web, cloud productivity, business email and DNS", "t20": "More about me \u2192", "t21": "30-Minute Consultation", "t22": "Quick advice, troubleshooting or an initial project review.", "t23": "US$49", "t24": "Request", "t25": "60-Minute Consultation", "t26": "Detailed discussion, problem analysis and solution planning.", "t27": "US$99", "t28": "Request", "t29": "Migration Assessment", "t30": "Review of your email, cloud or business systems with recommendations.", "t31": "US$149", "t32": "Request", "t33": "Introductory prices. Time and payment are agreed with you before anything is charged."}, "images": {"img0": "{{a}}/portrait.webp"}, "urls": {"url0": "{{u:about}}", "url1": "{{u:contact}}", "url2": "{{u:contact}}", "url3": "{{u:contact}}"}}, "services": {"title": "Complete Technology Support for Modern B", "texts": {"t0": "What we do", "t1": "Complete Technology Support for Modern Businesses."}, "images": {}, "urls": {}, "cpt": "services"}, "console": {"title": "Find the fault before you fix it.", "texts": {"t0": "How an expert looks at it", "t1": "Find the fault before you fix it.", "t2": "Support starts with a check of what is really happening. Scroll to run a sample diagnosis.", "t3": "Get your setup checked", "t4": "Example, not a live scan", "t5": "$ istiaq360 health-check --example", "t6": "Checking mail records (MX)", "t7": "SPF record missing \u2192 add record", "t8": "DKIM not signing \u2192 enable key", "t9": "Checking SSL certificate", "t10": "Backup not verified \u2192 test restore", "t11": "Plan ready: fix, verify, document"}, "images": {}, "urls": {"url0": "{{u:contact}}"}}, "migration": {"title": "Moving Your Business Shouldn\u2019t Disrupt Y", "texts": {"t0": "Migration specialist", "t1": "Moving Your Business Shouldn\u2019t Disrupt Your Business.", "t2": "Whether you\u2019re changing email platforms, migrating hosting or moving your whole business environment, we plan every step carefully.", "t3": "Assess", "t4": "Plan", "t5": "Back up", "t6": "Migrate", "t7": "Verify", "t8": "Support", "t9": "Plan", "t10": "Map the source system", "t11": "Backup", "t12": "Protect current data", "t13": "Migrate", "t14": "Transfer to the destination", "t15": "Verify", "t16": "Check mail and files", "t17": "Go live", "t18": "Switch and monitor", "t19": "Request a Migration Assessment", "t20": "Migration scope, availability and downtime depend on the source platform and project requirements."}, "images": {}, "urls": {"url0": "{{u:contact}}"}}, "suites": {"title": "Your Business. Connected with Microsoft ", "texts": {"t0": "Your Business. Connected with", "t1": "Microsoft 365.", "t2": "Outlook, Exchange, Teams, OneDrive and SharePoint.", "t3": "Explore Microsoft 365", "t4": "Work Better with", "t5": "Google Workspace.", "t6": "Gmail, Drive, Calendar, Meet and Admin console.", "t7": "Explore Google Workspace"}, "images": {}, "urls": {"url0": "{{u:contact}}", "url1": "{{u:contact}}"}}, "about": {"title": "I\u2019m Istiaq Naeem.", "texts": {"t0": "Hello", "t1": "$ dig MX domain.com\nstatus: NOERROR\n$ ssl --check\nvalid \u2713\n$ backup run\ncomplete \u2713", "t2": "IT Support", "t3": "fix(ticket)", "t4": "Migration", "t5": "migrate --mail \u2713", "t6": "Microsoft 365", "t7": "users.add()", "t8": "Workspace", "t9": "drive.share()", "t10": "Domain & DNS", "t11": "SPF DKIM DMARC \u2713", "t12": "Automation", "t13": "lead \u2192 CRM", "t14": "01 \u00b7 Hello", "t15": "I\u2019m Istiaq Naeem.", "t16": "An independent IT support and business technology consultant, based in Bangladesh and working remotely with businesses abroad.", "t17": "02 \u00b7 Experience", "t18": "Six years and more of practical work.", "t19": "Web development, CMS platforms, cloud productivity, business email, DNS, website migration and workflow automation.", "t20": "03 \u00b7 Approach", "t21": "Understand first. Then fix.", "t22": "I find out what is really happening, recommend a practical solution, communicate clearly and deliver the agreed work.", "t23": "04 \u00b7 Together", "t24": "You work with me directly.", "t25": "No hand-offs. The person who plans your project is the person who does it.", "t26": "Start a project"}, "images": {"img0": "{{a}}/portrait.webp"}, "urls": {"url0": "{{u:contact}}"}}, "technology_support_built": {"title": "Technology Support Built Around Your Bus", "texts": {"t0": "Technology Support Built Around Your Business.", "t1": "Practical experience", "t2": "Hands-on work across web, email and cloud.", "t3": "Structured migration", "t4": "Backups, testing and checks.", "t5": "Clear communication", "t6": "You know what happens next.", "t7": "Flexible remote support", "t8": "Hours agreed across time zones.", "t9": "Business focus", "t10": "Advice matched to your needs.", "t11": "Aftercare", "t12": "Agreed help once work is done."}, "images": {}, "urls": {}}, "industries": {"title": "Industries we support", "texts": {"t0": "Industries we support", "t1": "Professional services", "t2": "Dependable email and files.", "t3": "Recruitment", "t4": "Organised candidate and client workflows.", "t5": "Marketing agencies", "t6": "Domains, sites and CRM.", "t7": "Consulting", "t8": "Secure remote collaboration.", "t9": "Real estate", "t10": "Lead capture and follow-up.", "t11": "E-commerce", "t12": "Store setup and fixes.", "t13": "Hospitality", "t14": "Business email and booking sites.", "t15": "Growing businesses", "t16": "IT help without a full-time hire."}, "images": {}, "urls": {}}, "how_we_work": {"title": "How we work", "texts": {"t0": "How we work", "t1": "01 Discover", "t2": "Understand your systems and challenges.", "t3": "02 Plan", "t4": "Agree the solution and scope.", "t5": "03 Implement", "t6": "Do the work, keeping you informed.", "t7": "04 Verify", "t8": "Test and resolve issues.", "t9": "05 Support", "t10": "Provide agreed ongoing help."}, "images": {}, "urls": {}}, "work": {"title": "Project showcase", "texts": {"t0": "Case studies", "t1": "Project showcase", "t2": "Demonstrations of how each service is delivered, not client work.", "t3": "01", "t4": "Remote IT Support \u00b7 Demo Project", "t5": "Small office support setup", "t6": "Challenge:", "t7": "Recurring software and device problems.", "t8": "Approach:", "t9": "Triage, fixes and a simple support guide.", "t10": "Discuss a similar project \u2192", "t11": "Ticket \u2192 Diagnose \u2192 Resolve", "t12": "Ticket logged", "t13": "Fault diagnosed", "t14": "Fix applied", "t15": "Support guide shared", "t16": "Illustration of a demo project", "t17": "02", "t18": "Cloud & Email Migration \u00b7 Demo Project", "t19": "Zoho to Google Workspace move", "t20": "Challenge:", "t21": "Move mail without losing history.", "t22": "Approach:", "t23": "Backup, mailbox transfer and checks.", "t24": "Discuss a similar project \u2192", "t25": "Zoho \u2192 Google", "t26": "Mailboxes backed up", "t27": "Mail transferred", "t28": "Calendars checked", "t29": "DNS switched", "t30": "Illustration of a demo project", "t31": "03", "t32": "Microsoft 365 \u00b7 Demo Project", "t33": "Team workspace configuration", "t34": "Challenge:", "t35": "Files and access spread across accounts.", "t36": "Approach:", "t37": "Users, Teams, SharePoint and permissions.", "t38": "Discuss a similar project \u2192", "t39": "Users \u2192 Teams \u2192 Files", "t40": "Users created", "t41": "Teams set up", "t42": "SharePoint structured", "t43": "Permissions reviewed", "t44": "Illustration of a demo project", "t45": "04", "t46": "Google Workspace \u00b7 Demo Project", "t47": "Business email and Drive setup", "t48": "Challenge:", "t49": "A team using personal inboxes.", "t50": "Approach:", "t51": "Accounts, groups, shared drives and security.", "t52": "Discuss a similar project \u2192", "t53": "Gmail \u2192 Groups \u2192 Drive", "t54": "Accounts created", "t55": "Groups configured", "t56": "Shared drives set", "t57": "Security enabled", "t58": "Illustration of a demo project", "t59": "05", "t60": "Domain, DNS & Security \u00b7 Demo Project", "t61": "Email authentication setup", "t62": "Challenge:", "t63": "Business mail landing in spam.", "t64": "Approach:", "t65": "SPF, DKIM and DMARC configuration and testing.", "t66": "Discuss a similar project \u2192", "t67": "SPF \u2192 DKIM \u2192 DMARC", "t68": "SPF published", "t69": "DKIM signing on", "t70": "DMARC added", "t71": "Delivery tested", "t72": "Illustration of a demo project", "t73": "06", "t74": "Website & Hosting \u00b7 Demo Project", "t75": "WordPress hosting migration", "t76": "Challenge:", "t77": "A slow site on an ageing host.", "t78": "Approach:", "t79": "Backup, transfer, SSL and DNS switch.", "t80": "Discuss a similar project \u2192", "t81": "Old host \u2192 New host", "t82": "Site backed up", "t83": "Files and database moved", "t84": "SSL installed", "t85": "DNS switched", "t86": "Illustration of a demo project"}, "images": {}, "urls": {"url0": "{{u:contact}}", "url1": "{{u:contact}}", "url2": "{{u:contact}}", "url3": "{{u:contact}}", "url4": "{{u:contact}}", "url5": "{{u:contact}}"}}, "faq": {"title": "Questions", "texts": {"t0": "Questions"}, "images": {}, "urls": {}, "cpt": "faqs"}, "contact": {"title": "Let\u2019s Make Your Technology Work Better.", "texts": {"t0": "Let\u2019s Make Your Technology Work Better.", "t1": "Step 1 of 3", "t2": "What can I help you with?", "t3": "IT Support", "t4": "Migration", "t5": "Microsoft 365 / Google", "t6": "Domain & DNS", "t7": "Website", "t8": "Automation", "t9": "Thanks for selecting your services", "t10": "Some details would be great", "t11": "Project budget", "t12": "Project deadline", "t13": "Tell me about your project", "t14": "Almost done", "t15": "A little bit about you", "t16": "Name", "t17": "Email", "t18": "Phone", "t19": "Company", "t20": "Previous", "t21": "Next", "t22": "Your brief is ready", "t23": "It has not been sent yet. Send it on WhatsApp, or copy it and email it to freelanceristiaq2k15@gmail.com.", "t24": "Send on WhatsApp"}, "images": {}, "urls": {}}, "refund_and_cancellation": {"title": "Refund and Cancellation Policy", "texts": {"t0": "Policy", "t1": "Refund and Cancellation Policy", "t2": "Draft. Items in [brackets] still need to be confirmed. Last updated December 2026.", "t3": "Consultations", "t4": "You may reschedule or cancel with at least [notice period] notice before the appointment.", "t5": "Refunds", "t6": "A cancellation made in time is refunded [in full / less payment fees]. Late cancellations and missed appointments are [refundable / not refundable].", "t7": "If I cancel", "t8": "If I cannot attend, you can choose a new time or a full refund.", "t9": "Project work", "t10": "Deposits, milestones and refunds are set out in the written scope you approve before work starts.", "t11": "How refunds are paid", "t12": "Refunds go back by the original payment method where possible, within [number] working days.", "t13": "Your legal rights", "t14": "This policy does not limit rights you have under the laws that apply to you.", "t15": "Contact", "t16": "Email", "t17": "freelanceristiaq2k15@gmail.com", "t18": "or WhatsApp +880 1759 297648."}, "images": {}, "urls": {"url0": "mailto:freelanceristiaq2k15@gmail.com"}}, "privacy_policy": {"title": "Privacy Policy", "texts": {"t0": "Policy", "t1": "Privacy Policy", "t2": "Draft. Items in [brackets] still need to be confirmed. Last updated December 2026.", "t3": "Who is responsible", "t4": "ISTIAQ-360 is run by Istiaq Naeem from Dhaka, Bangladesh.", "t5": "What you share", "t6": "Your name, email, phone, company and project details, when you choose to send them by WhatsApp or email. The form on this site only prepares the text.", "t7": "How it is used", "t8": "To reply to you, prepare a quote and deliver agreed work. It is not sold.", "t9": "Services involved", "t10": "WhatsApp and your email provider handle messages under their own policies. Fonts and scripts load from third-party hosts, which receive technical data such as your IP address.", "t11": "Client systems", "t12": "Access to your systems is used only for the agreed work. Remove or change it when the work ends.", "t13": "How long it is kept", "t14": "[Retention period].", "t15": "Your choices", "t16": "You can ask to see, correct or delete the information you have sent.", "t17": "Contact", "t18": "Email", "t19": "freelanceristiaq2k15@gmail.com", "t20": "or WhatsApp +880 1759 297648."}, "images": {}, "urls": {"url0": "mailto:freelanceristiaq2k15@gmail.com"}}, "terms_of_use": {"title": "Terms of Use", "texts": {"t0": "Policy", "t1": "Terms of Use", "t2": "Draft. Items in [brackets] still need to be confirmed. Last updated December 2026.", "t3": "Using this website", "t4": "The content is general information about services and is not a guarantee of any result.", "t5": "Quotes and projects", "t6": "A project begins only after scope, price and timeline are agreed in writing.", "t7": "Your responsibilities", "t8": "Give accurate information, make sure you have authority to grant access, and keep your own copy of important data.", "t9": "Migration work", "t10": "Downtime and what can be transferred depend on the platforms involved. No outcome is promised beyond the written scope.", "t11": "Demo projects", "t12": "Projects marked Demo are examples, not client work.", "t13": "Product names", "t14": "Microsoft, Google, Zoho and other names belong to their owners. No partnership is implied.", "t15": "Law and disputes", "t16": "[Governing law].", "t17": "Contact", "t18": "Email", "t19": "freelanceristiaq2k15@gmail.com", "t20": "or WhatsApp +880 1759 297648."}, "images": {}, "urls": {"url0": "mailto:freelanceristiaq2k15@gmail.com"}}, "this_page_didn_t_migrate": {"title": "This page didn\u2019t migrate.", "texts": {"t0": "404", "t1": "This page didn\u2019t migrate.", "t2": "The address may be wrong, or the page has moved.", "t3": "Back to home", "t4": "Contact me"}, "images": {}, "urls": {"url0": "{{u:home}}", "url1": "{{u:contact}}"}}, "header": {"title": "Site Header", "texts": {"t0": "Independent IT Support & Cloud Solutions", "t1": "Remote support \u00b7 International clients \u00b7 freelanceristiaq2k15@gmail.com", "t2": "Book a Consultation", "t3": "WhatsApp: +880 1759 297648", "t4": "Book a Consultation"}, "images": {"img0": "{{a}}/logo.svg"}, "urls": {"url0": "{{u:home}}", "url1": "{{u:booking}}", "url2": "https://wa.me/8801759297648", "url3": "{{u:booking}}"}}, "footer": {"title": "Site Footer", "texts": {"t0": "Have an IT problem or a migration coming up?", "t1": "Tell me what you need and we will plan the next step.", "t2": "Start a project", "t3": "Reliable IT. Seamless Migration. Smarter Business.", "t4": "Facebook", "t5": "Services", "t6": "Remote IT Support", "t7": "Cloud & Email Migration", "t8": "Microsoft 365", "t9": "Google Workspace", "t10": "Domain, DNS & Cloudflare", "t11": "Website & Hosting Migration", "t12": "CRM & Automation", "t13": "Website Development", "t14": "Company", "t15": "About", "t16": "Migration", "t17": "Case studies", "t18": "FAQs", "t19": "Contact", "t20": "Get in touch", "t21": "freelanceristiaq2k15@gmail.com", "t22": "WhatsApp: +880 1759 297648", "t23": "Book a consultation", "t24": "Based in Dhaka. Remote worldwide.", "t25": "2026", "t26": "ISTIAQ-360. All rights reserved.", "t27": "Privacy Policy", "t28": "Terms of Use", "t29": "Refunds & Cancellation", "t30": "United States", "t31": "Canada", "t32": "United Kingdom", "t33": "Europe", "t34": "Australia"}, "images": {"img0": "{{a}}/logo.svg"}, "urls": {"url0": "{{u:contact}}", "url1": "https://www.facebook.com/Istiaq-360", "url2": "https://twitter.com/Istiaq-360", "url3": "{{u:services}}", "url4": "{{u:services}}", "url5": "{{u:services}}", "url6": "{{u:services}}", "url7": "{{u:services}}", "url8": "{{u:services}}", "url9": "{{u:services}}", "url10": "{{u:services}}", "url11": "{{u:about}}", "url12": "{{u:migration}}", "url13": "{{u:work}}", "url14": "{{u:faq}}", "url15": "{{u:contact}}", "url16": "mailto:freelanceristiaq2k15@gmail.com", "url17": "https://wa.me/8801759297648", "url18": "{{u:booking}}", "url19": "{{u:privacy}}", "url20": "{{u:terms}}", "url21": "{{u:refunds}}"}}}, "pages": {"home": ["orbit", "hero", "platforms_strip", "pains", "say", "folio", "reviews", "booking", "contact"], "services": ["services", "console", "suites"], "migration": ["migration", "how_we_work"], "work": ["work", "faq"], "about": ["about", "technology_support_built", "industries"], "contact": ["contact"], "privacy": ["privacy_policy"], "terms": ["terms_of_use"], "refunds": ["refund_and_cancellation"], "404": ["this_page_didn_t_migrate"]}, "seed": {"services": [{"title": "Remote IT Support", "meta": {"items": "Technical troubleshooting\nSoftware configuration\nSystem maintenance"}}, {"title": "Cloud & Email Migration", "meta": {"items": "Google Workspace and Microsoft 365\nZoho Mail\nMailboxes, calendars, contacts"}}, {"title": "Microsoft 365", "meta": {"items": "Exchange Online and Outlook\nTeams, SharePoint, OneDrive\nUsers and licences"}}, {"title": "Google Workspace", "meta": {"items": "Gmail business setup\nUsers, groups and Drive\nAccount security"}}, {"title": "Domain, DNS & Cloudflare", "meta": {"items": "DNS and SSL\nSPF, DKIM, DMARC\nTroubleshooting"}}, {"title": "Website & Hosting Migration", "meta": {"items": "WordPress and cPanel\nBackup and restore\nDNS transition"}}, {"title": "CRM & Automation", "meta": {"items": "GoHighLevel, HubSpot, Zoho CRM\nLead management\nAI-powered workflows"}}, {"title": "Website Development", "meta": {"items": "WordPress and Elementor\nWix Studio and Shopify\nRedesign and maintenance"}}], "projects": [{"title": "Small office support setup", "meta": {"cat": "Remote IT Support \u00b7 Demo Project", "challenge": "Recurring software and device problems.", "approach": "Triage, fixes and a simple support guide.", "flow": "Ticket \u2192 Diagnose \u2192 Resolve", "steps": "Ticket logged\nFault diagnosed\nFix applied\nSupport guide shared", "featured": ""}}, {"title": "Zoho to Google Workspace move", "meta": {"cat": "Cloud & Email Migration \u00b7 Demo Project", "challenge": "Move mail without losing history.", "approach": "Backup, mailbox transfer and checks.", "flow": "Zoho \u2192 Google", "steps": "Mailboxes backed up\nMail transferred\nCalendars checked\nDNS switched", "featured": "1"}}, {"title": "Team workspace configuration", "meta": {"cat": "Microsoft 365 \u00b7 Demo Project", "challenge": "Files and access spread across accounts.", "approach": "Users, Teams, SharePoint and permissions.", "flow": "Users \u2192 Teams \u2192 Files", "steps": "Users created\nTeams set up\nSharePoint structured\nPermissions reviewed", "featured": "1"}}, {"title": "Business email and Drive setup", "meta": {"cat": "Google Workspace \u00b7 Demo Project", "challenge": "A team using personal inboxes.", "approach": "Accounts, groups, shared drives and security.", "flow": "Gmail \u2192 Groups \u2192 Drive", "steps": "Accounts created\nGroups configured\nShared drives set\nSecurity enabled", "featured": ""}}, {"title": "Email authentication setup", "meta": {"cat": "Domain, DNS & Security \u00b7 Demo Project", "challenge": "Business mail landing in spam.", "approach": "SPF, DKIM and DMARC configuration and testing.", "flow": "SPF \u2192 DKIM \u2192 DMARC", "steps": "SPF published\nDKIM signing on\nDMARC added\nDelivery tested", "featured": "1"}}, {"title": "WordPress hosting migration", "meta": {"cat": "Website & Hosting \u00b7 Demo Project", "challenge": "A slow site on an ageing host.", "approach": "Backup, transfer, SSL and DNS switch.", "flow": "Old host \u2192 New host", "steps": "Site backed up\nFiles and database moved\nSSL installed\nDNS switched", "featured": ""}}], "faqs": [{"title": "Do you support clients internationally?", "meta": {"answer": "Yes, remotely, with hours agreed in advance."}}, {"title": "Can you move Google Workspace to Microsoft 365?", "meta": {"answer": "Yes. What transfers depends on the data and plans involved."}}, {"title": "Can you move Microsoft 365 to Google Workspace?", "meta": {"answer": "Yes, after reviewing mailboxes, files and calendars."}}, {"title": "Do you manage domains and DNS?", "meta": {"answer": "Yes, including SPF, DKIM and DMARC."}}, {"title": "Can you migrate my WordPress site?", "meta": {"answer": "Yes, with a backup and testing before the switch."}}, {"title": "Is monthly support available?", "meta": {"answer": "Yes, with an agreed scope."}}, {"title": "How is data protected during migration?", "meta": {"answer": "Through backups, limited access and checks after transfer. No method removes all risk."}}, {"title": "How do I request a quote?", "meta": {"answer": "Use the form below."}}, {"title": "Do you work with small businesses and agencies?", "meta": {"answer": "Yes."}}, {"title": "How is pricing calculated?", "meta": {"answer": "By scope: users, data volume, platforms and timing."}}], "reviews": [{"title": "Demo review: Email migration", "meta": {"salutation": "Sample title: a smooth migration", "feedback": "Sample text: what the client needed, how the migration went, and what worked afterwards.", "rating": "", "client": "Client name", "role": "Country \u00b7 Email migration", "demo": "1"}}, {"title": "Demo review: IT support", "meta": {"salutation": "Sample title: quick, clear support", "feedback": "Sample text: the problem they had, how quickly it was handled, and how clear the communication was.", "rating": "", "client": "Client name", "role": "Country \u00b7 IT support", "demo": "1"}}, {"title": "Demo review: Website and hosting", "meta": {"salutation": "Sample title: website back on track", "feedback": "Sample text: what was wrong with the site, what changed, and whether they would work together again.", "rating": "", "client": "Client name", "role": "Country \u00b7 Website and hosting", "demo": "1"}}]}}
+{
+  "widgets": {
+    "orbit": {
+      "title": "Intro",
+      "texts": {
+        "t0": "What I solve for your business",
+        "t1": "Software, account and device problems, fixed remotely.",
+        "t2": "fix --ticket",
+        "t3": "Email and data moved with backup and checks.",
+        "t4": "migrate --verify",
+        "t5": "Mail, Teams, SharePoint and licences set up properly.",
+        "t6": "users.add()",
+        "t7": "Google Gmail, Drive, users and security, organised.",
+        "t8": "drive.share()",
+        "t9": "Cloudflare, SSL and email authentication.",
+        "t10": "SPF · DKIM · DMARC",
+        "t11": "CRM and workflows that follow up for you.",
+        "t12": "lead → CRM → reply",
+        "t13": "01",
+        "t14": "/ 06",
+        "t15": "IT Support",
+        "t16": "Migration",
+        "t17": "Microsoft 365",
+        "t18": "Workspace",
+        "t19": "Domain & DNS",
+        "t20": "Automation",
+        "t21": "Skip intro ↓"
+      },
+      "images": {},
+      "urls": {}
+    },
+    "hero": {
+      "title": "Hero",
+      "texts": {
+        "t0": "Your independent IT & cloud partner",
+        "t1": "IT Support. Cloud Migration.",
+        "t2": "Business Without the Technical Headaches.",
+        "t3": "I help businesses solve IT challenges, migrate business systems and improve daily operations with remote support, wherever you are.",
+        "t4": "Book a Consultation",
+        "t5": "Explore Services",
+        "t6": "Practical technology solutions",
+        "t7": "Direct communication",
+        "t8": "Reliable technical support",
+        "t9": "Source mailbox",
+        "t10": "Mail, calendar, contacts",
+        "t11": "Secure transfer",
+        "t12": "Encrypted in transit",
+        "t13": "Cloud workspace",
+        "t14": "Verification: ready to test"
+      },
+      "images": {},
+      "urls": {
+        "url0": "{{u:booking}}",
+        "url1": "{{u:services}}"
+      }
+    },
+    "platforms_strip": {
+      "title": "Platforms strip",
+      "texts": {
+        "t0": "Google Workspace",
+        "t1": "Microsoft 365",
+        "t2": "Cloudflare",
+        "t3": "Zoho",
+        "t4": "WordPress",
+        "t5": "cPanel",
+        "t6": "Shopify",
+        "t7": "Wix Studio",
+        "t8": "HubSpot",
+        "t9": "GoHighLevel",
+        "t10": "Google Workspace",
+        "t11": "Microsoft 365",
+        "t12": "Cloudflare",
+        "t13": "Zoho",
+        "t14": "WordPress",
+        "t15": "cPanel",
+        "t16": "Shopify",
+        "t17": "Wix Studio",
+        "t18": "HubSpot",
+        "t19": "GoHighLevel"
+      },
+      "images": {},
+      "urls": {}
+    },
+    "pains": {
+      "title": "Does this sound familiar?",
+      "texts": {
+        "t0": "Common problems",
+        "t1": "Does this sound familiar?",
+        "t2": "Small technical problems can quietly cost you time, enquiries and trust.",
+        "t3": "Talk it through",
+        "t4": "01 · Email",
+        "t5": "“Our emails aren’t reaching clients.”",
+        "t6": "Messages land in spam or bounce, and enquiries get missed.",
+        "t7": "How I help:",
+        "t8": "I check DNS, SPF, DKIM and DMARC and fix what’s misconfigured.",
+        "t9": "02 · Migration",
+        "t10": "“We need to move, but we can’t afford to lose data.”",
+        "t11": "Old mail and files hold years of business history.",
+        "t12": "How I help:",
+        "t13": "I plan the move, back up first and verify after transfer.",
+        "t14": "03 · Productivity",
+        "t15": "“Nobody knows who has access to what.”",
+        "t16": "Accounts, files and licences pile up as the team changes.",
+        "t17": "How I help:",
+        "t18": "I tidy users, permissions and licences in Microsoft 365 or Google Workspace.",
+        "t19": "04 · Website",
+        "t20": "“Our site is down, slow or showing warnings.”",
+        "t21": "Visitors leave before they ever contact you.",
+        "t22": "How I help:",
+        "t23": "I troubleshoot hosting, SSL and DNS, or move you to a better setup.",
+        "t24": "05 · Workflow",
+        "t25": "“Leads slip through the cracks.”",
+        "t26": "Manual follow-up takes time and gets forgotten.",
+        "t27": "How I help:",
+        "t28": "I set up your CRM and automate the repetitive steps."
+      },
+      "images": {},
+      "urls": {
+        "url0": "{{u:booking}}"
+      }
+    },
+    "say": {
+      "title": "Platforms strip",
+      "texts": {
+        "t0": "Email that arrives. Data that moves safely. Accounts your team understands. Systems that keep working after the handover."
+      },
+      "images": {},
+      "urls": {}
+    },
+    "folio": {
+      "title": "Complete Technology Support for Modern B",
+      "texts": {
+        "t0": "Portfolio",
+        "t1": "Complete Technology Support for Modern Businesses.",
+        "t2": "Sample projects showing how each service would be delivered. They are demonstrations, not client work."
+      },
+      "images": {},
+      "urls": {},
+      "cpt": "projects"
+    },
+    "reviews": {
+      "title": "What clients say.",
+      "texts": {
+        "t0": "Client feedback",
+        "t1": "What clients say."
+      },
+      "images": {},
+      "urls": {},
+      "cpt": "reviews"
+    },
+    "booking": {
+      "title": "Book a Consultation",
+      "texts": {
+        "t0": "Consultation",
+        "t1": "Book a Consultation",
+        "t2": "$ dig MX domain.com\nstatus: NOERROR\n$ ssl --check\nvalid ✓\n$ backup run\ncomplete ✓",
+        "t3": "IT Support",
+        "t4": "fix(ticket)",
+        "t5": "Migration",
+        "t6": "migrate --mail ✓",
+        "t7": "Microsoft 365",
+        "t8": "users.add()",
+        "t9": "Workspace",
+        "t10": "drive.share()",
+        "t11": "Domain & DNS",
+        "t12": "SPF DKIM DMARC ✓",
+        "t13": "Automation",
+        "t14": "lead → CRM",
+        "t15": "Istiaq Naeem",
+        "t16": "Independent IT Support & Business Technology Consultant",
+        "t17": "I help businesses solve IT problems, migrate business systems and keep their online infrastructure reliable. You work with me directly, from first conversation to delivery.",
+        "t18": "Based in Bangladesh · Remote worldwide",
+        "t19": "Over six years across web, cloud productivity, business email and DNS",
+        "t20": "More about me →",
+        "t21": "30-Minute Consultation",
+        "t22": "Quick advice, troubleshooting or an initial project review.",
+        "t23": "US$49",
+        "t24": "Request",
+        "t25": "60-Minute Consultation",
+        "t26": "Detailed discussion, problem analysis and solution planning.",
+        "t27": "US$99",
+        "t28": "Request",
+        "t29": "Migration Assessment",
+        "t30": "Review of your email, cloud or business systems with recommendations.",
+        "t31": "US$149",
+        "t32": "Request",
+        "t33": "Introductory prices. Time and payment are agreed with you before anything is charged."
+      },
+      "images": {
+        "img0": "{{a}}/portrait.webp"
+      },
+      "urls": {
+        "url0": "{{u:about}}",
+        "url1": "{{u:contact}}",
+        "url2": "{{u:contact}}",
+        "url3": "{{u:contact}}"
+      }
+    },
+    "services": {
+      "title": "Complete Technology Support for Modern B",
+      "texts": {
+        "t0": "What we do",
+        "t1": "Complete Technology Support for Modern Businesses."
+      },
+      "images": {},
+      "urls": {},
+      "cpt": "services"
+    },
+    "console": {
+      "title": "Find the fault before you fix it.",
+      "texts": {
+        "t0": "How an expert looks at it",
+        "t1": "Find the fault before you fix it.",
+        "t2": "Support starts with a check of what is really happening. Scroll to run a sample diagnosis.",
+        "t3": "Get your setup checked",
+        "t4": "Example, not a live scan",
+        "t5": "$ istiaq360 health-check --example",
+        "t6": "Checking mail records (MX)",
+        "t7": "SPF record missing → add record",
+        "t8": "DKIM not signing → enable key",
+        "t9": "Checking SSL certificate",
+        "t10": "Backup not verified → test restore",
+        "t11": "Plan ready: fix, verify, document"
+      },
+      "images": {},
+      "urls": {
+        "url0": "{{u:contact}}"
+      }
+    },
+    "migration": {
+      "title": "Moving Your Business Shouldn’t Disrupt Y",
+      "texts": {
+        "t0": "Migration specialist",
+        "t1": "Moving Your Business Shouldn’t Disrupt Your Business.",
+        "t2": "Whether you’re changing email platforms, migrating hosting or moving your whole business environment, we plan every step carefully.",
+        "t3": "Assess",
+        "t4": "Plan",
+        "t5": "Back up",
+        "t6": "Migrate",
+        "t7": "Verify",
+        "t8": "Support",
+        "t9": "Plan",
+        "t10": "Map the source system",
+        "t11": "Backup",
+        "t12": "Protect current data",
+        "t13": "Migrate",
+        "t14": "Transfer to the destination",
+        "t15": "Verify",
+        "t16": "Check mail and files",
+        "t17": "Go live",
+        "t18": "Switch and monitor",
+        "t19": "Request a Migration Assessment",
+        "t20": "Migration scope, availability and downtime depend on the source platform and project requirements."
+      },
+      "images": {},
+      "urls": {
+        "url0": "{{u:contact}}"
+      }
+    },
+    "suites": {
+      "title": "Your Business. Connected with Microsoft ",
+      "texts": {
+        "t0": "Your Business. Connected with",
+        "t1": "Microsoft 365.",
+        "t2": "Outlook, Exchange, Teams, OneDrive and SharePoint.",
+        "t3": "Explore Microsoft 365",
+        "t4": "Work Better with",
+        "t5": "Google Workspace.",
+        "t6": "Gmail, Drive, Calendar, Meet and Admin console.",
+        "t7": "Explore Google Workspace"
+      },
+      "images": {},
+      "urls": {
+        "url0": "{{u:contact}}",
+        "url1": "{{u:contact}}"
+      }
+    },
+    "about": {
+      "title": "I’m Istiaq Naeem.",
+      "texts": {
+        "t0": "Hello",
+        "t1": "$ dig MX domain.com\nstatus: NOERROR\n$ ssl --check\nvalid ✓\n$ backup run\ncomplete ✓",
+        "t2": "IT Support",
+        "t3": "fix(ticket)",
+        "t4": "Migration",
+        "t5": "migrate --mail ✓",
+        "t6": "Microsoft 365",
+        "t7": "users.add()",
+        "t8": "Workspace",
+        "t9": "drive.share()",
+        "t10": "Domain & DNS",
+        "t11": "SPF DKIM DMARC ✓",
+        "t12": "Automation",
+        "t13": "lead → CRM",
+        "t14": "01 · Hello",
+        "t15": "I’m Istiaq Naeem.",
+        "t16": "An independent IT support and business technology consultant, based in Bangladesh and working remotely with businesses abroad.",
+        "t17": "02 · Experience",
+        "t18": "Six years and more of practical work.",
+        "t19": "Web development, CMS platforms, cloud productivity, business email, DNS, website migration and workflow automation.",
+        "t20": "03 · Approach",
+        "t21": "Understand first. Then fix.",
+        "t22": "I find out what is really happening, recommend a practical solution, communicate clearly and deliver the agreed work.",
+        "t23": "04 · Together",
+        "t24": "You work with me directly.",
+        "t25": "No hand-offs. The person who plans your project is the person who does it.",
+        "t26": "Start a project",
+        "t27": "Explore Services"
+      },
+      "images": {
+        "img0": "{{a}}/portrait.webp"
+      },
+      "urls": {
+        "url0": "{{u:contact}}",
+        "url1": "{{u:services}}"
+      }
+    },
+    "technology_support_built": {
+      "title": "Technology Support Built Around Your Bus",
+      "texts": {
+        "t0": "Technology Support Built Around Your Business.",
+        "t1": "Practical experience",
+        "t2": "Hands-on work across web, email and cloud.",
+        "t3": "Structured migration",
+        "t4": "Backups, testing and checks.",
+        "t5": "Clear communication",
+        "t6": "You know what happens next.",
+        "t7": "Flexible remote support",
+        "t8": "Hours agreed across time zones.",
+        "t9": "Business focus",
+        "t10": "Advice matched to your needs.",
+        "t11": "Aftercare",
+        "t12": "Agreed help once work is done."
+      },
+      "images": {},
+      "urls": {}
+    },
+    "industries": {
+      "title": "Industries we support",
+      "texts": {
+        "t0": "Industries we support",
+        "t1": "Professional services",
+        "t2": "Dependable email and files.",
+        "t3": "Recruitment",
+        "t4": "Organised candidate and client workflows.",
+        "t5": "Marketing agencies",
+        "t6": "Domains, sites and CRM.",
+        "t7": "Consulting",
+        "t8": "Secure remote collaboration.",
+        "t9": "Real estate",
+        "t10": "Lead capture and follow-up.",
+        "t11": "E-commerce",
+        "t12": "Store setup and fixes.",
+        "t13": "Hospitality",
+        "t14": "Business email and booking sites.",
+        "t15": "Growing businesses",
+        "t16": "IT help without a full-time hire."
+      },
+      "images": {},
+      "urls": {}
+    },
+    "how_we_work": {
+      "title": "How we work",
+      "texts": {
+        "t0": "How we work",
+        "t1": "01 Discover",
+        "t2": "Understand your systems and challenges.",
+        "t3": "02 Plan",
+        "t4": "Agree the solution and scope.",
+        "t5": "03 Implement",
+        "t6": "Do the work, keeping you informed.",
+        "t7": "04 Verify",
+        "t8": "Test and resolve issues.",
+        "t9": "05 Support",
+        "t10": "Provide agreed ongoing help."
+      },
+      "images": {},
+      "urls": {}
+    },
+    "work": {
+      "title": "Project showcase",
+      "texts": {
+        "t0": "Case studies",
+        "t1": "Project showcase",
+        "t2": "Demonstrations of how each service is delivered, not client work.",
+        "t3": "01",
+        "t4": "Remote IT Support · Demo Project",
+        "t5": "Small office support setup",
+        "t6": "Challenge:",
+        "t7": "Recurring software and device problems.",
+        "t8": "Approach:",
+        "t9": "Triage, fixes and a simple support guide.",
+        "t10": "Discuss a similar project →",
+        "t11": "Ticket → Diagnose → Resolve",
+        "t12": "Ticket logged",
+        "t13": "Fault diagnosed",
+        "t14": "Fix applied",
+        "t15": "Support guide shared",
+        "t16": "Illustration of a demo project",
+        "t17": "02",
+        "t18": "Cloud & Email Migration · Demo Project",
+        "t19": "Zoho to Google Workspace move",
+        "t20": "Challenge:",
+        "t21": "Move mail without losing history.",
+        "t22": "Approach:",
+        "t23": "Backup, mailbox transfer and checks.",
+        "t24": "Discuss a similar project →",
+        "t25": "Zoho → Google",
+        "t26": "Mailboxes backed up",
+        "t27": "Mail transferred",
+        "t28": "Calendars checked",
+        "t29": "DNS switched",
+        "t30": "Illustration of a demo project",
+        "t31": "03",
+        "t32": "Microsoft 365 · Demo Project",
+        "t33": "Team workspace configuration",
+        "t34": "Challenge:",
+        "t35": "Files and access spread across accounts.",
+        "t36": "Approach:",
+        "t37": "Users, Teams, SharePoint and permissions.",
+        "t38": "Discuss a similar project →",
+        "t39": "Users → Teams → Files",
+        "t40": "Users created",
+        "t41": "Teams set up",
+        "t42": "SharePoint structured",
+        "t43": "Permissions reviewed",
+        "t44": "Illustration of a demo project",
+        "t45": "04",
+        "t46": "Google Workspace · Demo Project",
+        "t47": "Business email and Drive setup",
+        "t48": "Challenge:",
+        "t49": "A team using personal inboxes.",
+        "t50": "Approach:",
+        "t51": "Accounts, groups, shared drives and security.",
+        "t52": "Discuss a similar project →",
+        "t53": "Gmail → Groups → Drive",
+        "t54": "Accounts created",
+        "t55": "Groups configured",
+        "t56": "Shared drives set",
+        "t57": "Security enabled",
+        "t58": "Illustration of a demo project",
+        "t59": "05",
+        "t60": "Domain, DNS & Security · Demo Project",
+        "t61": "Email authentication setup",
+        "t62": "Challenge:",
+        "t63": "Business mail landing in spam.",
+        "t64": "Approach:",
+        "t65": "SPF, DKIM and DMARC configuration and testing.",
+        "t66": "Discuss a similar project →",
+        "t67": "SPF → DKIM → DMARC",
+        "t68": "SPF published",
+        "t69": "DKIM signing on",
+        "t70": "DMARC added",
+        "t71": "Delivery tested",
+        "t72": "Illustration of a demo project",
+        "t73": "06",
+        "t74": "Website & Hosting · Demo Project",
+        "t75": "WordPress hosting migration",
+        "t76": "Challenge:",
+        "t77": "A slow site on an ageing host.",
+        "t78": "Approach:",
+        "t79": "Backup, transfer, SSL and DNS switch.",
+        "t80": "Discuss a similar project →",
+        "t81": "Old host → New host",
+        "t82": "Site backed up",
+        "t83": "Files and database moved",
+        "t84": "SSL installed",
+        "t85": "DNS switched",
+        "t86": "Illustration of a demo project"
+      },
+      "images": {},
+      "urls": {
+        "url0": "{{u:contact}}",
+        "url1": "{{u:contact}}",
+        "url2": "{{u:contact}}",
+        "url3": "{{u:contact}}",
+        "url4": "{{u:contact}}",
+        "url5": "{{u:contact}}"
+      }
+    },
+    "faq": {
+      "title": "Questions",
+      "texts": {
+        "t0": "Questions"
+      },
+      "images": {},
+      "urls": {},
+      "cpt": "faqs"
+    },
+    "contact": {
+      "title": "Let’s Make Your Technology Work Better.",
+      "texts": {
+        "t0": "Let’s Make Your Technology Work Better.",
+        "t1": "Step 1 of 3",
+        "t2": "What can I help you with?",
+        "t3": "IT Support",
+        "t4": "Migration",
+        "t5": "Microsoft 365 / Google",
+        "t6": "Domain & DNS",
+        "t7": "Website",
+        "t8": "Automation",
+        "t9": "Thanks for selecting your services",
+        "t10": "Some details would be great",
+        "t11": "Project budget",
+        "t12": "Project deadline",
+        "t13": "Tell me about your project",
+        "t14": "Almost done",
+        "t15": "A little bit about you",
+        "t16": "Name",
+        "t17": "Email",
+        "t18": "Phone",
+        "t19": "Company",
+        "t20": "Previous",
+        "t21": "Next",
+        "t22": "Your brief is ready",
+        "t23": "It has not been sent yet. Send it on WhatsApp, or copy it and email it to freelanceristiaq2k15@gmail.com.",
+        "t24": "Send on WhatsApp"
+      },
+      "images": {},
+      "urls": {}
+    },
+    "refund_and_cancellation": {
+      "title": "Refund and Cancellation Policy",
+      "texts": {
+        "t0": "Policy",
+        "t1": "Refund and Cancellation Policy",
+        "t2": "Draft. Items in [brackets] still need to be confirmed. Last updated December 2026.",
+        "t3": "Consultations",
+        "t4": "You may reschedule or cancel with at least [notice period] notice before the appointment.",
+        "t5": "Refunds",
+        "t6": "A cancellation made in time is refunded [in full / less payment fees]. Late cancellations and missed appointments are [refundable / not refundable].",
+        "t7": "If I cancel",
+        "t8": "If I cannot attend, you can choose a new time or a full refund.",
+        "t9": "Project work",
+        "t10": "Deposits, milestones and refunds are set out in the written scope you approve before work starts.",
+        "t11": "How refunds are paid",
+        "t12": "Refunds go back by the original payment method where possible, within [number] working days.",
+        "t13": "Your legal rights",
+        "t14": "This policy does not limit rights you have under the laws that apply to you.",
+        "t15": "Contact",
+        "t16": "Email",
+        "t17": "freelanceristiaq2k15@gmail.com",
+        "t18": "or WhatsApp +880 1759 297648."
+      },
+      "images": {},
+      "urls": {
+        "url0": "mailto:freelanceristiaq2k15@gmail.com"
+      }
+    },
+    "privacy_policy": {
+      "title": "Privacy Policy",
+      "texts": {
+        "t0": "Policy",
+        "t1": "Privacy Policy",
+        "t2": "Draft. Items in [brackets] still need to be confirmed. Last updated December 2026.",
+        "t3": "Who is responsible",
+        "t4": "ISTIAQ-360 is run by Istiaq Naeem from Dhaka, Bangladesh.",
+        "t5": "What you share",
+        "t6": "Your name, email, phone, company and project details, when you choose to send them by WhatsApp or email. The form on this site only prepares the text.",
+        "t7": "How it is used",
+        "t8": "To reply to you, prepare a quote and deliver agreed work. It is not sold.",
+        "t9": "Services involved",
+        "t10": "WhatsApp and your email provider handle messages under their own policies. Fonts and scripts load from third-party hosts, which receive technical data such as your IP address.",
+        "t11": "Client systems",
+        "t12": "Access to your systems is used only for the agreed work. Remove or change it when the work ends.",
+        "t13": "How long it is kept",
+        "t14": "[Retention period].",
+        "t15": "Your choices",
+        "t16": "You can ask to see, correct or delete the information you have sent.",
+        "t17": "Contact",
+        "t18": "Email",
+        "t19": "freelanceristiaq2k15@gmail.com",
+        "t20": "or WhatsApp +880 1759 297648."
+      },
+      "images": {},
+      "urls": {
+        "url0": "mailto:freelanceristiaq2k15@gmail.com"
+      }
+    },
+    "terms_of_use": {
+      "title": "Terms of Use",
+      "texts": {
+        "t0": "Policy",
+        "t1": "Terms of Use",
+        "t2": "Draft. Items in [brackets] still need to be confirmed. Last updated December 2026.",
+        "t3": "Using this website",
+        "t4": "The content is general information about services and is not a guarantee of any result.",
+        "t5": "Quotes and projects",
+        "t6": "A project begins only after scope, price and timeline are agreed in writing.",
+        "t7": "Your responsibilities",
+        "t8": "Give accurate information, make sure you have authority to grant access, and keep your own copy of important data.",
+        "t9": "Migration work",
+        "t10": "Downtime and what can be transferred depend on the platforms involved. No outcome is promised beyond the written scope.",
+        "t11": "Demo projects",
+        "t12": "Projects marked Demo are examples, not client work.",
+        "t13": "Product names",
+        "t14": "Microsoft, Google, Zoho and other names belong to their owners. No partnership is implied.",
+        "t15": "Law and disputes",
+        "t16": "[Governing law].",
+        "t17": "Contact",
+        "t18": "Email",
+        "t19": "freelanceristiaq2k15@gmail.com",
+        "t20": "or WhatsApp +880 1759 297648."
+      },
+      "images": {},
+      "urls": {
+        "url0": "mailto:freelanceristiaq2k15@gmail.com"
+      }
+    },
+    "this_page_didn_t_migrate": {
+      "title": "This page didn’t migrate.",
+      "texts": {
+        "t0": "404",
+        "t1": "This page didn’t migrate.",
+        "t2": "The address may be wrong, or the page has moved.",
+        "t3": "Back to home",
+        "t4": "Contact me"
+      },
+      "images": {},
+      "urls": {
+        "url0": "{{u:home}}",
+        "url1": "{{u:contact}}"
+      }
+    },
+    "header": {
+      "title": "Site Header",
+      "texts": {
+        "t0": "Independent IT Support & Cloud Solutions",
+        "t1": "Remote support · International clients · freelanceristiaq2k15@gmail.com",
+        "t2": "Book a Consultation",
+        "t3": "WhatsApp: +880 1759 297648",
+        "t4": "Book a Consultation"
+      },
+      "images": {
+        "img0": "{{a}}/logo.svg"
+      },
+      "urls": {
+        "url0": "{{u:home}}",
+        "url1": "{{u:booking}}",
+        "url2": "https://wa.me/8801759297648",
+        "url3": "{{u:booking}}"
+      }
+    },
+    "footer": {
+      "title": "Site Footer",
+      "texts": {
+        "t0": "Have an IT problem or a migration coming up?",
+        "t1": "Tell me what you need and we will plan the next step.",
+        "t2": "Start a project",
+        "t3": "Reliable IT. Seamless Migration. Smarter Business.",
+        "t4": "Facebook",
+        "t5": "Services",
+        "t6": "Remote IT Support",
+        "t7": "Cloud & Email Migration",
+        "t8": "Microsoft 365",
+        "t9": "Google Workspace",
+        "t10": "Domain, DNS & Cloudflare",
+        "t11": "Website & Hosting Migration",
+        "t12": "CRM & Automation",
+        "t13": "Website Development",
+        "t14": "Company",
+        "t15": "About",
+        "t16": "Migration",
+        "t17": "Case studies",
+        "t18": "FAQs",
+        "t19": "Contact",
+        "t20": "Get in touch",
+        "t21": "freelanceristiaq2k15@gmail.com",
+        "t22": "WhatsApp: +880 1759 297648",
+        "t23": "Book a consultation",
+        "t24": "Based in Dhaka. Remote worldwide.",
+        "t25": "2026",
+        "t26": "ISTIAQ-360. All rights reserved.",
+        "t27": "Privacy Policy",
+        "t28": "Terms of Use",
+        "t29": "Refunds & Cancellation",
+        "t30": "United States",
+        "t31": "Canada",
+        "t32": "United Kingdom",
+        "t33": "Europe",
+        "t34": "Australia"
+      },
+      "images": {
+        "img0": "{{a}}/logo.svg"
+      },
+      "urls": {
+        "url0": "{{u:contact}}",
+        "url1": "https://www.facebook.com/Istiaq-360",
+        "url2": "https://twitter.com/Istiaq-360",
+        "url3": "{{u:services}}",
+        "url4": "{{u:services}}",
+        "url5": "{{u:services}}",
+        "url6": "{{u:services}}",
+        "url7": "{{u:services}}",
+        "url8": "{{u:services}}",
+        "url9": "{{u:services}}",
+        "url10": "{{u:services}}",
+        "url11": "{{u:about}}",
+        "url12": "{{u:migration}}",
+        "url13": "{{u:work}}",
+        "url14": "{{u:faq}}",
+        "url15": "{{u:contact}}",
+        "url16": "mailto:freelanceristiaq2k15@gmail.com",
+        "url17": "https://wa.me/8801759297648",
+        "url18": "{{u:booking}}",
+        "url19": "{{u:privacy}}",
+        "url20": "{{u:terms}}",
+        "url21": "{{u:refunds}}"
+      }
+    }
+  },
+  "pages": {
+    "home": [
+      "orbit",
+      "hero",
+      "platforms_strip",
+      "pains",
+      "say",
+      "folio",
+      "reviews",
+      "booking",
+      "contact"
+    ],
+    "services": [
+      "services",
+      "console",
+      "suites"
+    ],
+    "migration": [
+      "migration",
+      "how_we_work"
+    ],
+    "work": [
+      "work",
+      "faq"
+    ],
+    "about": [
+      "about",
+      "technology_support_built",
+      "industries"
+    ],
+    "contact": [
+      "contact"
+    ],
+    "privacy": [
+      "privacy_policy"
+    ],
+    "terms": [
+      "terms_of_use"
+    ],
+    "refunds": [
+      "refund_and_cancellation"
+    ],
+    "404": [
+      "this_page_didn_t_migrate"
+    ]
+  },
+  "seed": {
+    "services": [
+      {
+        "title": "Remote IT Support",
+        "meta": {
+          "items": "Technical troubleshooting\nSoftware configuration\nSystem maintenance"
+        }
+      },
+      {
+        "title": "Cloud & Email Migration",
+        "meta": {
+          "items": "Google Workspace and Microsoft 365\nZoho Mail\nMailboxes, calendars, contacts"
+        }
+      },
+      {
+        "title": "Microsoft 365",
+        "meta": {
+          "items": "Exchange Online and Outlook\nTeams, SharePoint, OneDrive\nUsers and licences"
+        }
+      },
+      {
+        "title": "Google Workspace",
+        "meta": {
+          "items": "Gmail business setup\nUsers, groups and Drive\nAccount security"
+        }
+      },
+      {
+        "title": "Domain, DNS & Cloudflare",
+        "meta": {
+          "items": "DNS and SSL\nSPF, DKIM, DMARC\nTroubleshooting"
+        }
+      },
+      {
+        "title": "Website & Hosting Migration",
+        "meta": {
+          "items": "WordPress and cPanel\nBackup and restore\nDNS transition"
+        }
+      },
+      {
+        "title": "CRM & Automation",
+        "meta": {
+          "items": "GoHighLevel, HubSpot, Zoho CRM\nLead management\nAI-powered workflows"
+        }
+      },
+      {
+        "title": "Website Development",
+        "meta": {
+          "items": "WordPress and Elementor\nWix Studio and Shopify\nRedesign and maintenance"
+        }
+      }
+    ],
+    "projects": [
+      {
+        "title": "Small office support setup",
+        "meta": {
+          "cat": "Remote IT Support · Demo Project",
+          "challenge": "Recurring software and device problems.",
+          "approach": "Triage, fixes and a simple support guide.",
+          "flow": "Ticket → Diagnose → Resolve",
+          "steps": "Ticket logged\nFault diagnosed\nFix applied\nSupport guide shared",
+          "featured": ""
+        }
+      },
+      {
+        "title": "Zoho to Google Workspace move",
+        "meta": {
+          "cat": "Cloud & Email Migration · Demo Project",
+          "challenge": "Move mail without losing history.",
+          "approach": "Backup, mailbox transfer and checks.",
+          "flow": "Zoho → Google",
+          "steps": "Mailboxes backed up\nMail transferred\nCalendars checked\nDNS switched",
+          "featured": "1"
+        }
+      },
+      {
+        "title": "Team workspace configuration",
+        "meta": {
+          "cat": "Microsoft 365 · Demo Project",
+          "challenge": "Files and access spread across accounts.",
+          "approach": "Users, Teams, SharePoint and permissions.",
+          "flow": "Users → Teams → Files",
+          "steps": "Users created\nTeams set up\nSharePoint structured\nPermissions reviewed",
+          "featured": "1"
+        }
+      },
+      {
+        "title": "Business email and Drive setup",
+        "meta": {
+          "cat": "Google Workspace · Demo Project",
+          "challenge": "A team using personal inboxes.",
+          "approach": "Accounts, groups, shared drives and security.",
+          "flow": "Gmail → Groups → Drive",
+          "steps": "Accounts created\nGroups configured\nShared drives set\nSecurity enabled",
+          "featured": ""
+        }
+      },
+      {
+        "title": "Email authentication setup",
+        "meta": {
+          "cat": "Domain, DNS & Security · Demo Project",
+          "challenge": "Business mail landing in spam.",
+          "approach": "SPF, DKIM and DMARC configuration and testing.",
+          "flow": "SPF → DKIM → DMARC",
+          "steps": "SPF published\nDKIM signing on\nDMARC added\nDelivery tested",
+          "featured": "1"
+        }
+      },
+      {
+        "title": "WordPress hosting migration",
+        "meta": {
+          "cat": "Website & Hosting · Demo Project",
+          "challenge": "A slow site on an ageing host.",
+          "approach": "Backup, transfer, SSL and DNS switch.",
+          "flow": "Old host → New host",
+          "steps": "Site backed up\nFiles and database moved\nSSL installed\nDNS switched",
+          "featured": ""
+        }
+      }
+    ],
+    "faqs": [
+      {
+        "title": "Do you support clients internationally?",
+        "meta": {
+          "answer": "Yes, remotely, with hours agreed in advance."
+        }
+      },
+      {
+        "title": "Can you move Google Workspace to Microsoft 365?",
+        "meta": {
+          "answer": "Yes. What transfers depends on the data and plans involved."
+        }
+      },
+      {
+        "title": "Can you move Microsoft 365 to Google Workspace?",
+        "meta": {
+          "answer": "Yes, after reviewing mailboxes, files and calendars."
+        }
+      },
+      {
+        "title": "Do you manage domains and DNS?",
+        "meta": {
+          "answer": "Yes, including SPF, DKIM and DMARC."
+        }
+      },
+      {
+        "title": "Can you migrate my WordPress site?",
+        "meta": {
+          "answer": "Yes, with a backup and testing before the switch."
+        }
+      },
+      {
+        "title": "Is monthly support available?",
+        "meta": {
+          "answer": "Yes, with an agreed scope."
+        }
+      },
+      {
+        "title": "How is data protected during migration?",
+        "meta": {
+          "answer": "Through backups, limited access and checks after transfer. No method removes all risk."
+        }
+      },
+      {
+        "title": "How do I request a quote?",
+        "meta": {
+          "answer": "Use the form below."
+        }
+      },
+      {
+        "title": "Do you work with small businesses and agencies?",
+        "meta": {
+          "answer": "Yes."
+        }
+      },
+      {
+        "title": "How is pricing calculated?",
+        "meta": {
+          "answer": "By scope: users, data volume, platforms and timing."
+        }
+      }
+    ],
+    "reviews": [
+      {
+        "title": "Demo review: Email migration",
+        "meta": {
+          "salutation": "Sample title: a smooth migration",
+          "feedback": "Sample text: what the client needed, how the migration went, and what worked afterwards.",
+          "rating": "",
+          "client": "Client name",
+          "role": "Country · Email migration",
+          "demo": "1"
+        }
+      },
+      {
+        "title": "Demo review: IT support",
+        "meta": {
+          "salutation": "Sample title: quick, clear support",
+          "feedback": "Sample text: the problem they had, how quickly it was handled, and how clear the communication was.",
+          "rating": "",
+          "client": "Client name",
+          "role": "Country · IT support",
+          "demo": "1"
+        }
+      },
+      {
+        "title": "Demo review: Website and hosting",
+        "meta": {
+          "salutation": "Sample title: website back on track",
+          "feedback": "Sample text: what was wrong with the site, what changed, and whether they would work together again.",
+          "rating": "",
+          "client": "Client name",
+          "role": "Country · Website and hosting",
+          "demo": "1"
+        }
+      }
+    ]
+  }
+}
