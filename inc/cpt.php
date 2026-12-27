@@ -4,7 +4,7 @@ if (!defined('ABSPATH')) exit;
 function i360_types(){return [
  'services'=>['Services','Service','dashicons-admin-tools',['items'=>['Service points (one per line)','textarea']]],
  'projects'=>['Portfolio','Project','dashicons-portfolio',['cat'=>['Category label','text'],'challenge'=>['Challenge','textarea'],'approach'=>['Approach','textarea'],'flow'=>['Workflow label','text'],'steps'=>['Steps (one per line)','textarea'],'featured'=>['Show on homepage','check']]],
- 'reviews'=>['Reviews','Review','dashicons-star-filled',['salutation'=>['Salutation title','text'],'feedback'=>['Feedback','textarea'],'rating'=>['Star rating','stars'],'client'=>['Client name','text'],'role'=>['Role, country','text'],'demo'=>['Demo entry (shows "not a real review")','check']]],
+ 'reviews'=>['Reviews','Review','dashicons-star-filled',['salutation'=>['Salutation title','text'],'feedback'=>['Feedback','textarea'],'rating'=>['Star rating','stars'],'client'=>['Client name','text'],'role'=>['Role, country','text']]],
  'faqs'=>['FAQs','FAQ','dashicons-editor-help',['answer'=>['Answer','textarea']]],
 ];}
 function i360_extra(){return ['btn'=>['Button text','text'],'link'=>['Button link','text']];}
