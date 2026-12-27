@@ -17,12 +17,12 @@ class I360_Section extends I360_Base {
     } else {
       $this->section('c','Content');
       foreach($i['texts'] as $k=>$v) {
-        $label = ($key === 'about' && $k === 't27') ? 'Secondary button text' : wp_html_excerpt($v,28,'…');
+        $label = (static::KEY === 'about' && $k === 't27') ? 'Secondary button text' : wp_html_excerpt($v,28,'…');
         $this->add_control($k,['label'=>$label,'type'=>C::TEXTAREA,'rows'=>2,'default'=>$v]);
       }
       foreach($i['images'] as $k=>$v) $this->add_control($k,['label'=>'Image','type'=>C::MEDIA]);
       foreach($i['urls'] as $k=>$v) {
-        $label = ($key === 'about' && $k === 'url1') ? 'Secondary button link' : 'Link '.substr($k,3);
+        $label = (static::KEY === 'about' && $k === 'url1') ? 'Secondary button link' : 'Link '.substr($k,3);
         $this->add_control($k,['label'=>$label,'type'=>C::URL,'default'=>['url'=>$v]]);
       }
       if(isset($i['cpt'])) $this->add_control('count',['label'=>'Items to show (0 = all)','type'=>C::NUMBER,'default'=>0]);
