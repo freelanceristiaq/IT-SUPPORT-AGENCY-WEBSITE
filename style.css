@@ -237,3 +237,9 @@ section.story{max-width:none!important;padding:0!important;grid-template-columns
 .ft .i360-social-links a.i360-social-icon:focus-visible{outline:2px solid #06c6e8;outline-offset:4px;box-shadow:0 0 0 4px #7357ff55}
 .ft .i360-social-links .screen-reader-text{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(prefers-reduced-motion:reduce){.ft .i360-social-links a.i360-social-icon{transition:none}.ft .i360-social-links a.i360-social-icon:hover{transform:none}}
+
+/* ISTIAQ: About widget — secondary CTA. Keeps the existing primary CTA unchanged. */
+.story-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:4px}
+.story .chap .btn-secondary{background:transparent;color:#EEF1FF;border:1px solid #06C6E8;box-shadow:0 6px 22px #06C6E81a}
+.story .chap .btn-secondary:hover{background:#06C6E8;color:#05081A;border-color:#06C6E8;box-shadow:0 8px 26px #06C6E833}
+@media(max-width:520px){.story-actions{gap:10px}.story-actions .btn{max-width:100%}}
