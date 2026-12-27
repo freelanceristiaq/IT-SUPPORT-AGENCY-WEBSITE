@@ -26,6 +26,8 @@ function i360_cards($type,$rows,$home=false){
   $o=''; $n=0; $real=0;
   foreach($rows as $r){
     $g=function($k) use ($r){return is_string($r[$k]??'')?($r[$k]??''):'';};
+    // Never publish placeholder/demo reviews on the live site.
+    if($type==='reviews' && $g('demo')==='1') continue;
     if($home && $g('featured')!=='1') continue; $n++;
     $t=esc_html($g('title'));
     $url=is_array($r['link']??'')?($r['link']['url']??''):$g('link');
@@ -34,9 +36,9 @@ function i360_cards($type,$rows,$home=false){
     if($type==='services'){ $o.='<div class="s">'.$img.'<h3>'.$t.'</h3><ul>'; foreach(i360_lines($g('items')) as $l) $o.='<li>'.esc_html($l).'</li>'; $o.='</ul>'.($btn?:'<a href="'.esc_url($url?:i360_url('contact')).'">Ask about this →</a>').'</div>'; }
     if($type==='faqs') $o.='<details><summary>'.$t.'</summary>'.$img.'<p>'.esc_html($g('answer')).'</p>'.$btn.'</details>';
     if($type==='reviews'){
-      $demo=$g('demo')==='1'; $stars=(int)$g('rating'); if(!$demo) $real++;
-      $o.='<figure class="quote"'.($demo?' style="border-style:dashed"':'').'>'.($demo?'<p class="ey">DEMO · NOT A REAL REVIEW</p>':'').$img.'<h3>'.esc_html($g('salutation')).'</h3><blockquote>'.esc_html($g('feedback')).'</blockquote>';
-      if($stars||$demo) $o.='<p class="stars">'.str_repeat('★',$stars).str_repeat('☆',max(0,5-$stars)).'</p>';
+      $stars=(int)$g('rating'); $real++;
+      $o.='<figure class="quote">'.$img.'<h3>'.esc_html($g('salutation')).'</h3><blockquote>'.esc_html($g('feedback')).'</blockquote>';
+      if($stars) $o.='<p class="stars">'.str_repeat('★',$stars).str_repeat('☆',max(0,5-$stars)).'</p>';
       $o.='<figcaption><b>'.esc_html($g('client')).'</b><br>'.esc_html($g('role')).'</figcaption>'.$btn.'</figure>';
     }
     if($type==='projects'){
