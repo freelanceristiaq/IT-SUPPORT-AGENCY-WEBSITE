@@ -16,9 +16,37 @@ class I360_Section extends I360_Base {
       $this->register_header_controls($i);
     } else {
       $this->section('c','Content');
-      foreach($i['texts'] as $k=>$v) {
-        $label = (static::KEY === 'about' && $k === 't27') ? 'Secondary button text' : wp_html_excerpt($v,28,'…');
-        $this->add_control($k,['label'=>$label,'type'=>C::TEXTAREA,'rows'=>2,'default'=>$v]);
+      $policy_keys = ['privacy_policy','terms_of_use','refund_and_cancellation'];
+      if (in_array(static::KEY, $policy_keys, true)) {
+        // Keep the existing page eyebrow, title and update note controls unchanged.
+        foreach (['t0','t1','t2'] as $k) {
+          $v = $i['texts'][$k] ?? '';
+          $labels = ['t0'=>'Eyebrow label','t1'=>'Page title','t2'=>'Last updated / intro note'];
+          $this->add_control($k,['label'=>$labels[$k],'type'=>C::TEXTAREA,'rows'=>2,'default'=>$v]);
+        }
+        $policy = new \Elementor\Repeater();
+        $policy->add_control('heading',['label'=>'Section heading','type'=>C::TEXT,'default'=>'Section heading']);
+        $policy->add_control('content',['label'=>'Section content','type'=>C::WYSIWYG,'default'=>'','rows'=>6]);
+        $policy->add_control('link_text',['label'=>'Optional link text','type'=>C::TEXT,'default'=>'']);
+        $policy->add_control('link_url',['label'=>'Optional link URL','type'=>C::URL]);
+        $policy_defaults = [];
+        $texts = $i['texts'];
+        if (static::KEY === 'privacy_policy') {
+          for ($n=3; $n<=16; $n+=2) $policy_defaults[]=['heading'=>$texts['t'.$n]??'','content'=>$texts['t'.($n+1)]??''];
+          $policy_defaults[]=['heading'=>$texts['t17']??'Contact','content'=>trim(($texts['t18']??'Email').' '.($texts['t20']??'')),'link_text'=>$texts['t19']??'','link_url'=>['url'=>$i['urls']['url0']??'']];
+        } elseif (static::KEY === 'terms_of_use') {
+          for ($n=3; $n<=15; $n+=2) $policy_defaults[]=['heading'=>$texts['t'.$n]??'','content'=>$texts['t'.($n+1)]??''];
+          $policy_defaults[]=['heading'=>$texts['t17']??'Contact','content'=>trim(($texts['t18']??'Email').' '.($texts['t20']??'')),'link_text'=>$texts['t19']??'','link_url'=>['url'=>$i['urls']['url0']??'']];
+        } else {
+          for ($n=3; $n<=13; $n+=2) $policy_defaults[]=['heading'=>$texts['t'.$n]??'','content'=>$texts['t'.($n+1)]??''];
+          $policy_defaults[]=['heading'=>$texts['t15']??'Contact','content'=>trim(($texts['t16']??'Email').' '.($texts['t18']??'')),'link_text'=>$texts['t17']??'','link_url'=>['url'=>$i['urls']['url0']??'']];
+        }
+        $this->add_control('policy_items',['label'=>'Policy content sections','type'=>C::REPEATER,'fields'=>$policy->get_controls(),'title_field'=>'{{{ heading }}}','default'=>$policy_defaults,'description'=>'Add, edit, remove or drag sections to reorder them.']);
+      } else {
+        foreach($i['texts'] as $k=>$v) {
+          $label = (static::KEY === 'about' && $k === 't27') ? 'Secondary button text' : wp_html_excerpt($v,28,'…');
+          $this->add_control($k,['label'=>$label,'type'=>C::TEXTAREA,'rows'=>2,'default'=>$v]);
+        }
       }
       foreach($i['images'] as $k=>$v) $this->add_control($k,['label'=>'Image','type'=>C::MEDIA]);
       foreach($i['urls'] as $k=>$v) {
@@ -130,11 +158,11 @@ class I360_Section extends I360_Base {
     $this->add_control('t25',['label'=>'Copyright year','type'=>C::TEXT,'default'=>'{year}']);
     $this->add_control('t26',['label'=>'Copyright text','type'=>C::TEXT,'default'=>$t['t26']]);
     $legal = new \Elementor\Repeater();
-    $legal->add_control('label',['label'=>'Page title / link text','type'=>C::TEXT,'default'=>'Policy']);
-    $legal->add_control('url',['label'=>'Page URL','type'=>C::URL]);
+    $legal->add_control('label',['label'=>'Policy / legal link text','type'=>C::TEXT,'default'=>'Policy']);
+    $legal->add_control('url',['label'=>'Policy URL','type'=>C::URL]);
     $legal_defaults=[];
     for($n=27;$n<=29;$n++) $legal_defaults[]=['label'=>$t['t'.$n],'url'=>['url'=>$u['url'.($n-8)]]];
-    $this->add_control('legal_items',['label'=>'Legal links','type'=>C::REPEATER,'fields'=>$legal->get_controls(),'title_field'=>'{{{ label }}}','default'=>$legal_defaults,'description'=>'Use Add Item to add a page, the trash icon to remove it, and drag items to reorder. Set the page title and URL for each link.']);
+    $this->add_control('legal_items',['label'=>'Legal links','type'=>C::REPEATER,'fields'=>$legal->get_controls(),'title_field'=>'{{{ label }}}','default'=>$legal_defaults,'description'=>'Add, remove or reorder privacy, terms and cancellation links.']);
     $this->end_controls_section();
   }
   protected function render(){
