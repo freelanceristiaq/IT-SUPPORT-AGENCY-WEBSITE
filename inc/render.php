@@ -137,6 +137,20 @@ function i360_footer_section($s,$raw,$w){
 function i360_section($key,$s=[],$raw=[]){
   $w=i360_data()['widgets'][$key];
   if($key==='footer') return i360_footer_section($s,$raw,$w); $r=['{{cpt}}'=>isset($w['cpt'])?i360_cpt($w['cpt'],(int)($s['count']??-1)?:-1,$key==='folio'):'','{{menu}}'=>i360_menu((int)($s['menu']??0))];
+  if(in_array($key,['privacy_policy','terms_of_use','refund_and_cancellation'],true)) {
+    $items=(isset($s['policy_items']) && is_array($s['policy_items']))?$s['policy_items']:[];
+    $policy_html='';
+    foreach($items as $item) {
+      $heading=trim((string)($item['heading']??'')); $content=(string)($item['content']??'');
+      if($heading==='') continue;
+      $policy_html.='<h3>'.esc_html($heading).'</h3>';
+      if(trim($content)!=='') $policy_html.='<div class="policy-copy">'.wp_kses_post($content).'</div>';
+      $link_text=trim((string)($item['link_text']??''));
+      $link_raw=$item['link_url']??''; $link_url=is_array($link_raw)?($link_raw['url']??''):(string)$link_raw;
+      if($link_text!=='' && $link_url!=='') $policy_html.='<p><a href="'.esc_url($link_url).'">'.esc_html($link_text).'</a></p>';
+    }
+    $r['{{policy_items}}']=$policy_html;
+  }
   foreach($w['texts'] as $k=>$v) $r['{{'.$k.'}}']=wp_kses_post($s[$k]??$v);
   foreach($w['images'] as $k=>$v) $r['{{'.$k.'}}']=esc_url(!empty($s[$k]['url'])?$s[$k]['url']:str_replace('{{a}}',get_theme_file_uri('assets'),$v));
   foreach($w['urls'] as $k=>$v) $r['{{'.$k.'}}']=!empty($s[$k]['url'])?esc_url($s[$k]['url']):$v;
