@@ -130,11 +130,11 @@ class I360_Section extends I360_Base {
     $this->add_control('t25',['label'=>'Copyright year','type'=>C::TEXT,'default'=>'{year}']);
     $this->add_control('t26',['label'=>'Copyright text','type'=>C::TEXT,'default'=>$t['t26']]);
     $legal = new \Elementor\Repeater();
-    $legal->add_control('label',['label'=>'Policy / legal link text','type'=>C::TEXT,'default'=>'Policy']);
-    $legal->add_control('url',['label'=>'Policy URL','type'=>C::URL]);
+    $legal->add_control('label',['label'=>'Page title / link text','type'=>C::TEXT,'default'=>'Policy']);
+    $legal->add_control('url',['label'=>'Page URL','type'=>C::URL]);
     $legal_defaults=[];
     for($n=27;$n<=29;$n++) $legal_defaults[]=['label'=>$t['t'.$n],'url'=>['url'=>$u['url'.($n-8)]]];
-    $this->add_control('legal_items',['label'=>'Legal links','type'=>C::REPEATER,'fields'=>$legal->get_controls(),'title_field'=>'{{{ label }}}','default'=>$legal_defaults,'description'=>'Add, remove or reorder privacy, terms and cancellation links.']);
+    $this->add_control('legal_items',['label'=>'Legal links','type'=>C::REPEATER,'fields'=>$legal->get_controls(),'title_field'=>'{{{ label }}}','default'=>$legal_defaults,'description'=>'Use Add Item to add a page, the trash icon to remove it, and drag items to reorder. Set the page title and URL for each link.']);
     $this->end_controls_section();
   }
   protected function render(){
