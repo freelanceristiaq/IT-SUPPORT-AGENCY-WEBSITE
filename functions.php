@@ -2,6 +2,7 @@
 if (!defined('ABSPATH')) exit;
 foreach(['render','cpt','items','kit','import'] as $f) require_once get_theme_file_path("inc/$f.php");
 require_once get_theme_file_path('inc/feature-widgets.php');
+require_once get_theme_file_path('inc/consultation-widget.php');
 function i360_slug(){ if(is_front_page()) return 'home'; if(is_404()) return '404'; return is_page()?get_post_field('post_name',get_queried_object_id()):'blog'; }
 add_action('after_setup_theme',function(){add_theme_support('title-tag'); add_theme_support('post-thumbnails');});
 add_action('wp_enqueue_scripts',function(){
