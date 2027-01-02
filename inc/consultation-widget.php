@@ -10,7 +10,7 @@ add_action('wp_enqueue_scripts', function () {
 @keyframes ic-spin{to{rotate:360deg}}
 @keyframes ic-spin{to{rotate:360deg}}
 .ic h2.ic-head{font-size:clamp(32px,4.2vw,52px);margin:0 0 28px;color:#eef1ff}
-.ic-band{display:grid;grid-template-columns:1.25fr .75fr;gap:64px;align-items:center;background:linear-gradient(120deg,#111839,#1b1650 70%,#0d3550);border-radius:32px;padding:clamp(24px,5vw,64px);margin-bottom:22px}
+.ic-band{display:grid;grid-template-columns:1.25fr .75fr;gap:64px;align-items:center;background:linear-gradient(120deg,#111839,#1b1650 70%,#0d3550);border-radius:32px;padding:clamp(24px,5vw,64px);margin-bottom:0}
 .ic h3.ic-name{font:700 clamp(40px,5.4vw,80px)/1 "Space Grotesk",sans-serif;letter-spacing:-.045em;margin:0 0 14px;color:#fff}.ic-role{color:#9b86ff}.ic-text{color:#d5dcf5;max-width:56ch}.ic-more{color:#06c6e8}
 .ic-facts{display:flex;flex-wrap:wrap;gap:30px;margin:24px 0 0;padding:18px 0 0;border-top:1px solid #ffffff22;list-style:none;font-size:13px;color:#a9b4d6}.ic-facts b{display:block;font:700 26px "Space Grotesk",sans-serif;color:#fff}
 .ic-photo{position:relative;display:flex;justify-content:center}
@@ -82,20 +82,6 @@ add_action('elementor/widgets/register', function ($manager) {
         ['big'=>'6+ years','small'=>'web and business technology'], ['big'=>'Remote','small'=>'from Bangladesh, worldwide'], ['big'=>'Direct','small'=>'you work with me']]]);
       $this->end_controls_section();
 
-      $this->open('p', 'Packages');
-      $p = new \Elementor\Repeater();
-      $p->add_control('title', ['label'=>'Title', 'type'=>'text', 'label_block'=>true]);
-      $p->add_control('text', ['label'=>'Description', 'type'=>'textarea']);
-      $p->add_control('price', ['label'=>'Price', 'type'=>'text']);
-      $p->add_control('button', ['label'=>'Button text', 'type'=>'text', 'default'=>'Request']);
-      $p->add_control('link', ['label'=>'Button link', 'type'=>'url']);
-      $this->add_control('packages', ['label'=>'Packages', 'type'=>'repeater', 'fields'=>$p->get_controls(), 'title_field'=>'{{{ title }}}', 'default'=>[
-        ['title'=>'30-Minute Consultation','text'=>'Quick advice, troubleshooting or an initial project review.','price'=>'US$49','button'=>'Request'],
-        ['title'=>'60-Minute Consultation','text'=>'Detailed discussion, problem analysis and solution planning.','price'=>'US$99','button'=>'Request'],
-        ['title'=>'Migration Assessment','text'=>'Review of your email, cloud or business systems with recommendations.','price'=>'US$149','button'=>'Request']]]);
-      $this->field('note', 'Note under packages', 'textarea', 'Introductory prices. Time and payment are agreed with you before anything is charged.');
-      $this->end_controls_section();
-
       $this->open('sh', 'Section heading', true);
       $this->color('label_c', 'Label colour', '.ic-label');
       $this->color('head_c', 'Heading colour', '.ic h2.ic-head');
@@ -123,40 +109,20 @@ add_action('elementor/widgets/register', function ($manager) {
       $this->color('seal_c', 'Badge text colour', '.ic-seal text', 'fill');
       $this->end_controls_section();
 
-      $this->open('sc', 'Package cards', true);
-      $this->color('card_bg', 'Background', '.ic-card', 'background');
-      $this->color('card_bd', 'Border colour', '.ic-card', 'border-color');
-      $this->color('card_bdh', 'Hover border colour', '.ic-card:hover', 'border-color');
-      $this->size('card_r', 'Radius', '.ic-card', 'border-radius', 60);
-      $this->box('card_pad', 'Padding', '.ic-card');
-      $this->color('t_c', 'Title colour', '.ic .ic-card h3');
-      $this->typo('t_t', 'Title typography', '.ic .ic-card h3');
-      $this->color('d_c', 'Description colour', '.ic-card p');
-      $this->color('price_c', 'Price colour', '.ic-price');
-      $this->typo('price_t', 'Price typography', '.ic-price');
-      $this->color('btn_bg', 'Button background', '.ic-btn', 'background');
-      $this->color('btn_c', 'Button text colour', '.ic-btn');
-      $this->color('btn_bgh', 'Button hover background', '.ic-btn:hover', 'background');
-      $this->size('btn_r', 'Button radius', '.ic-btn', 'border-radius', 60);
-      $this->end_controls_section();
+      i360_upwork_controls($this);
     }
     protected function render() {
       $s = $this->get_settings_for_display(); $id = 'seal-'.esc_attr($this->get_id());
       echo '<div class="ic" id="booking"><p class="ic-label">'.esc_html($s['label']).'</p><h2 class="ic-head">'.esc_html($s['heading']).'</h2><div class="ic-band"><div>';
       echo '<h3 class="ic-name">'.esc_html($s['name']).'</h3><p class="ic-role">'.esc_html($s['role']).'</p><p class="ic-text">'.esc_html($s['about']).'</p><p class="ic-text">'.esc_html($s['extra']).'</p>';
+      echo i360_upwork_html($s);
       if ($s['more']) echo '<a class="ic-more" '.$this->link($s['more_url']).'>'.esc_html($s['more']).'</a>';
       echo '<ul class="ic-facts">'; foreach ((array) $s['facts'] as $x) echo '<li><b>'.esc_html($x['big'] ?? '').'</b>'.esc_html($x['small'] ?? '').'</li>';
       echo '</ul></div><div class="ic-photo"><div class="ic-arch">';
       if (!empty($s['photo']['url'])) echo '<img src="'.esc_url($s['photo']['url']).'" alt="'.esc_attr($s['name']).'">';
       echo '</div>';
       if ($s['seal']) echo '<div class="ic-seal" aria-hidden="true"><svg viewBox="0 0 132 132"><path id="'.$id.'" fill="none" d="M66 14a52 52 0 110 104a52 52 0 110-104"/><text><textPath href="#'.$id.'" textLength="320">'.esc_html($s['seal']).'</textPath></text></svg><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></b></div>';
-      echo '</div></div><div class="ic-packs">';
-      foreach ((array) $s['packages'] as $x) {
-        echo '<div class="ic-card"><h3>'.esc_html($x['title'] ?? '').'</h3><p>'.esc_html($x['text'] ?? '').'</p><div><span class="ic-price">'.esc_html($x['price'] ?? '').'</span>';
-        if (!empty($x['button'])) echo '<a class="ic-btn" '.$this->link($x['link'] ?? []).'>'.esc_html($x['button']).'</a>';
-        echo '</div></div>';
-      }
-      echo '</div><p class="ic-note">'.esc_html($s['note']).'</p></div>';
+      echo '</div></div></div>';
     }
   }
   $manager->register(new I360_Booking_Widget());
